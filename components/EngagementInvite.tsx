@@ -298,7 +298,7 @@ export default function EngagementInvite() {
 
         <div className="culture-grid">
           <article className="culture-card">
-            <img className="culture-card-img" src={`${BASE_PATH}/assets/embrace-deck.jpg`} alt="Moipone and Thabo embracing at sunset" />
+            <img className="culture-card-img" src={`${BASE_PATH}/assets/ndebele-cloth.svg`} alt="AmaNdebele heritage cloth featuring architectural beadwork geometry and burnished brass idzilla accents" />
             <div className="culture-card-body">
               <span className="heritage-tag ndebele">Bride&apos;s Heritage &middot; AmaNdebele</span>
               <h3>Moipone</h3>
@@ -309,7 +309,7 @@ export default function EngagementInvite() {
           </article>
 
           <article className="culture-card">
-            <img className="culture-card-img" src={`${BASE_PATH}/assets/laughing-deck.jpg`} alt="Thabo and Moipone laughing together overlooking the valley" />
+            <img className="culture-card-img" src={`${BASE_PATH}/assets/venda-cloth.svg`} alt="VhaVenda Minwenda heritage striped cloth with woven mufaro basketry motif" />
             <div className="culture-card-body">
               <span className="heritage-tag venda">Groom&apos;s Heritage &middot; VhaVenda</span>
               <h3>Thabo</h3>

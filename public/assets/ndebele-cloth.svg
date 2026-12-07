@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 880" width="800" height="880">
+  <defs>
+    <filter id="weave" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" result="noise" />
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.08 0" in="noise" result="coloredNoise" />
+      <feComposite operator="in" in2="SourceGraphic" />
+    </filter>
+    <linearGradient id="drapeShadow" x1="0" y1="0" x2="1" y2="0.25">
+      <stop offset="0%" stop-color="#2C0D16" stop-opacity="0.22" />
+      <stop offset="22%" stop-color="#FAF4EC" stop-opacity="0.06" />
+      <stop offset="48%" stop-color="#2C0D16" stop-opacity="0.14" />
+      <stop offset="72%" stop-color="#FAF4EC" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#2C0D16" stop-opacity="0.24" />
+    </linearGradient>
+    <linearGradient id="brassRing" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F3DCAA" />
+      <stop offset="50%" stop-color="#C69C53" />
+      <stop offset="100%" stop-color="#8A6425" />
+    </linearGradient>
+    <pattern id="beadGrid" width="80" height="80" patternUnits="userSpaceOnUse">
+      <rect width="80" height="80" fill="#FAF4EC" />
+      <polygon points="40,6 74,40 40,74 6,40" fill="none" stroke="#1A1615" stroke-width="3.5" />
+      <polygon points="40,16 64,40 40,64 16,40" fill="#A8263D" stroke="#1A1615" stroke-width="2" />
+      <polygon points="40,26 54,40 40,54 26,40" fill="#E6A825" stroke="#1A1615" stroke-width="1.8" />
+      <rect x="36" y="36" width="8" height="8" fill="#3F556B" />
+      <polygon points="0,0 16,0 0,16" fill="#5E7438" />
+      <polygon points="80,0 64,0 80,16" fill="#5E7438" />
+      <polygon points="0,80 16,80 0,64" fill="#5E7438" />
+      <polygon points="80,80 64,80 80,64" fill="#5E7438" />
+    </pattern>
+    <pattern id="steppedBand" width="100" height="60" patternUnits="userSpaceOnUse">
+      <rect width="100" height="60" fill="#1A1615" />
+      <polygon points="0,60 25,12 50,60" fill="#A8263D" />
+      <polygon points="10,60 25,28 40,60" fill="#E6A825" />
+      <polygon points="50,60 75,12 100,60" fill="#3F556B" />
+      <polygon points="60,60 75,28 90,60" fill="#FAF4EC" />
+      <rect y="0" width="100" height="6" fill="#C69C53" />
+      <rect y="54" width="100" height="6" fill="#C69C53" />
+    </pattern>
+  </defs>
+
+  <!-- Warm ivory woven blanket base -->
+  <rect width="800" height="880" fill="#EFE3D4" />
+
+  <!-- Blanket horizontal heritage stripes -->
+  <rect y="0" width="800" height="90" fill="#4A1827" />
+  <rect y="90" width="800" height="60" fill="url(#steppedBand)" />
+  <rect y="150" width="800" height="28" fill="#E8742A" />
+  <rect y="178" width="800" height="14" fill="#1A1615" />
+
+  <!-- Central AmaNdebele beadwork panel -->
+  <rect y="192" width="800" height="440" fill="url(#beadGrid)" />
+
+  <!-- Architectural stepped-diamond medallion -->
+  <g transform="translate(400, 412)">
+    <polygon points="0,-165 165,0 0,165 -165,0" fill="#FAF4EC" stroke="#1A1615" stroke-width="8" />
+    <polygon points="0,-135 135,0 0,135 -135,0" fill="#3F556B" stroke="#1A1615" stroke-width="5" />
+    <polygon points="0,-105 105,0 0,105 -105,0" fill="#A8263D" stroke="#FAF4EC" stroke-width="4" />
+    <polygon points="0,-75 75,0 0,75 -75,0" fill="#E6A825" stroke="#1A1615" stroke-width="4" />
+    <polygon points="0,-45 45,0 0,45 -45,0" fill="#5E7438" stroke="#FAF4EC" stroke-width="3" />
+    <polygon points="0,-20 20,0 0,20 -20,0" fill="#1A1615" />
+    <!-- Burnished brass idzilla ring accents -->
+    <circle cx="0" cy="-165" r="10" fill="url(#brassRing)" stroke="#1A1615" stroke-width="2" />
+    <circle cx="165" cy="0" r="10" fill="url(#brassRing)" stroke="#1A1615" stroke-width="2" />
+    <circle cx="0" cy="165" r="10" fill="url(#brassRing)" stroke="#1A1615" stroke-width="2" />
+    <circle cx="-165" cy="0" r="10" fill="url(#brassRing)" stroke="#1A1615" stroke-width="2" />
+  </g>
+
+  <!-- Lower blanket bands -->
+  <rect y="632" width="800" height="14" fill="#1A1615" />
+  <rect y="646" width="800" height="28" fill="#5E7438" />
+  <rect y="674" width="800" height="60" fill="url(#steppedBand)" />
+  <rect y="734" width="800" height="36" fill="#A8263D" />
+  <rect y="770" width="800" height="110" fill="#4A1827" />
+
+  <!-- Subtle stacked idzilla brass neck-ring motif at bottom border -->
+  <g fill="none" stroke="url(#brassRing)" stroke-width="5" opacity="0.9">
+    <path d="M 180 825 Q 400 865 620 825" />
+    <path d="M 205 840 Q 400 875 595 840" />
+    <path d="M 230 854 Q 400 884 570 854" />
+  </g>
+
+  <!-- Soft draped fold lighting & textile grain -->
+  <rect width="800" height="880" fill="url(#drapeShadow)" />
+  <rect width="800" height="880" fill="#FAF4EC" filter="url(#weave)" opacity="0.55" />
+</svg>

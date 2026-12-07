@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 880" width="800" height="880">
+  <defs>
+    <filter id="cottonWeave" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="3" result="noise" />
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.09 0" in="noise" result="coloredNoise" />
+      <feComposite operator="in" in2="SourceGraphic" />
+    </filter>
+    <linearGradient id="minwendaDrape" x1="0" y1="0" x2="1" y2="0.2">
+      <stop offset="0%" stop-color="#1A1615" stop-opacity="0.25" />
+      <stop offset="18%" stop-color="#FAF4EC" stop-opacity="0.08" />
+      <stop offset="44%" stop-color="#1A1615" stop-opacity="0.16" />
+      <stop offset="70%" stop-color="#FAF4EC" stop-opacity="0.1" />
+      <stop offset="100%" stop-color="#1A1615" stop-opacity="0.26" />
+    </linearGradient>
+    <pattern id="mufaroWeave" width="48" height="48" patternUnits="userSpaceOnUse">
+      <rect width="48" height="48" fill="#D8B88C" />
+      <path d="M0,12 L12,0 L24,12 L36,0 L48,12" fill="none" stroke="#4A1827" stroke-width="3.5" />
+      <path d="M0,24 L12,12 L24,24 L36,12 L48,24" fill="none" stroke="#C93322" stroke-width="3.5" />
+      <path d="M0,36 L12,24 L24,36 L36,24 L48,36" fill="none" stroke="#FAF4EC" stroke-width="2.5" />
+      <path d="M0,48 L12,36 L24,48 L36,36 L48,48" fill="none" stroke="#3F556B" stroke-width="3.5" />
+    </pattern>
+    <pattern id="nwendaRepeat" width="800" height="220" patternUnits="userSpaceOnUse">
+      <rect width="800" height="36" fill="#3F556B" />
+      <rect y="36" width="800" height="5" fill="#FAF4EC" />
+      <rect y="41" width="800" height="14" fill="#E6A825" />
+      <rect y="55" width="800" height="4" fill="#1A1615" />
+      <rect y="59" width="800" height="30" fill="#C93322" />
+      <rect y="89" width="800" height="6" fill="#FAF4EC" />
+      <rect y="95" width="800" height="22" fill="#5E7438" />
+      <rect y="117" width="800" height="5" fill="#E6A825" />
+      <rect y="122" width="800" height="10" fill="#4A1827" />
+      <rect y="132" width="800" height="4" fill="#FAF4EC" />
+      <rect y="136" width="800" height="28" fill="#D6378A" opacity="0.88" />
+      <rect y="164" width="800" height="12" fill="#E8742A" />
+      <rect y="176" width="800" height="5" fill="#FAF4EC" />
+      <rect y="181" width="800" height="24" fill="#3F556B" />
+      <rect y="205" width="800" height="15" fill="#1A1615" />
+    </pattern>
+  </defs>
+
+  <!-- Authentic VhaVenda Minwenda horizontal striped cloth -->
+  <rect width="800" height="880" fill="url(#nwendaRepeat)" />
+
+  <!-- Subtle vertical warp threads across the Minwenda -->
+  <g stroke="#FAF4EC" stroke-width="1" opacity="0.14">
+    <line x1="80" y1="0" x2="80" y2="880" />
+    <line x1="160" y1="0" x2="160" y2="880" />
+    <line x1="240" y1="0" x2="240" y2="880" />
+    <line x1="320" y1="0" x2="320" y2="880" />
+    <line x1="400" y1="0" x2="400" y2="880" />
+    <line x1="480" y1="0" x2="480" y2="880" />
+    <line x1="560" y1="0" x2="560" y2="880" />
+    <line x1="640" y1="0" x2="640" y2="880" />
+    <line x1="720" y1="0" x2="720" y2="880" />
+  </g>
+
+  <!-- Woven VhaVenda Mufaro basketry sash band across center -->
+  <rect y="366" width="800" height="148" fill="#1A1615" />
+  <rect y="374" width="800" height="8" fill="#C69C53" />
+  <rect y="386" width="800" height="108" fill="url(#mufaroWeave)" />
+  <rect y="498" width="800" height="8" fill="#C69C53" />
+
+  <!-- Central woven heirloom medallion -->
+  <g transform="translate(400, 440)">
+    <circle r="54" fill="#FAF4EC" stroke="#C69C53" stroke-width="4" />
+    <circle r="44" fill="#3F556B" stroke="#1A1615" stroke-width="2" />
+    <polygon points="0,-32 32,0 0,32 -32,0" fill="#E6A825" stroke="#FAF4EC" stroke-width="2.5" />
+    <polygon points="0,-16 16,0 0,16 -16,0" fill="#C93322" />
+  </g>
+
+  <!-- Draped fold shadows and woven cotton grain -->
+  <rect width="800" height="880" fill="url(#minwendaDrape)" />
+  <rect width="800" height="880" fill="#FAF4EC" filter="url(#cottonWeave)" opacity="0.55" />
+</svg>
