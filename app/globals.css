@@ -226,7 +226,7 @@ body {
   overflow: hidden;
 }
 
-.hero-bg { position: absolute; inset: 0; background: url('/assets/hero-sunset.jpg') center 28% / cover no-repeat; transform: scale(1.03); }
+.hero-bg { position: absolute; inset: 0; background-position: center 28%; background-size: cover; background-repeat: no-repeat; transform: scale(1.03); }
 .hero-vignette { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(74, 24, 39, 0.72) 0%, rgba(74, 24, 39, 0.25) 42%, rgba(74, 24, 39, 0.62) 72%, rgba(44, 13, 22, 0.94) 100%); }
 .hero-inner { position: relative; z-index: 2; max-width: 980px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center; flex: 1; justify-content: space-between; }
 .hero-top { display: flex; flex-direction: column; align-items: center; gap: 10px; }
@@ -343,7 +343,7 @@ section.content-section { max-width: 1060px; margin: 0 auto; padding: 78px 24px;
 .btn-secondary:hover { background: var(--color-oxblood); color: var(--color-ivory); border-color: var(--color-oxblood); }
 
 /* 7. Cinematic Banner */
-.cinematic-banner { position: relative; height: clamp(260px, 42vw, 440px); background: url('/assets/hands-horizon.jpg') center center / cover no-repeat; display: flex; align-items: flex-end; justify-content: center; padding: 32px 24px; }
+.cinematic-banner { position: relative; height: clamp(260px, 42vw, 440px); background-position: center center; background-size: cover; background-repeat: no-repeat; display: flex; align-items: flex-end; justify-content: center; padding: 32px 24px; }
 .cinematic-banner::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(44, 13, 22, 0.08) 0%, rgba(44, 13, 22, 0.65) 100%); }
 .cinematic-quote { position: relative; z-index: 2; font-family: var(--font-display), Georgia, serif; font-size: clamp(1.35rem, 3.2vw, 2rem); font-style: italic; color: var(--color-ivory); text-align: center; max-width: 720px; }
 

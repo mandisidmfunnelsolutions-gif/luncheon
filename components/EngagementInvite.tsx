@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   DIETARY_OPTIONS,
   DRESS_SWATCHES,
@@ -10,35 +10,40 @@ import {
   SeatingTable,
 } from '@/lib/theme';
 
-interface EngagementInviteProps {
-  initialGuestParam?: string;
-}
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
 interface MemberResponse {
   attending: boolean;
   dietary: string[];
 }
 
-export default function EngagementInvite({ initialGuestParam }: EngagementInviteProps) {
+export default function EngagementInvite() {
   // Envelope reveal state
   const [envelopeOpening, setEnvelopeOpening] = useState(false);
   const [envelopeHidden, setEnvelopeHidden] = useState(false);
 
   // Active household (supports ?guest= URL param or demo switcher)
-  const [selectedHouseholdKey, setSelectedHouseholdKey] = useState<string>(
-    initialGuestParam ? 'custom' : 'nomsa-sipho'
-  );
+  const [guestParam, setGuestParam] = useState<string | undefined>(undefined);
+  const [selectedHouseholdKey, setSelectedHouseholdKey] = useState<string>('nomsa-sipho');
+
+  useEffect(() => {
+    const guest = new URLSearchParams(window.location.search).get('guest')?.trim();
+    if (guest) {
+      setGuestParam(guest);
+      setSelectedHouseholdKey('custom');
+    }
+  }, []);
 
   const activeHousehold: Household = useMemo(() => {
-    if (selectedHouseholdKey === 'custom' && initialGuestParam) {
+    if (selectedHouseholdKey === 'custom' && guestParam) {
       return {
         id: 'custom',
-        label: initialGuestParam,
-        members: [initialGuestParam],
+        label: guestParam,
+        members: [guestParam],
       };
     }
     return HOUSEHOLDS[selectedHouseholdKey] ?? HOUSEHOLDS['nomsa-sipho'];
-  }, [selectedHouseholdKey, initialGuestParam]);
+  }, [selectedHouseholdKey, guestParam]);
 
   // RSVP state keyed by member name
   const [responses, setResponses] = useState<Record<string, MemberResponse>>({});
@@ -212,7 +217,7 @@ export default function EngagementInvite({ initialGuestParam }: EngagementInvite
             setSubmitted(false);
           }}
         >
-          {initialGuestParam && <option value="custom">?guest={initialGuestParam}</option>}
+          {guestParam && <option value="custom">?guest={guestParam}</option>}
           <option value="nomsa-sipho">?guest=Nomsa &amp; Sipho (2 seats)</option>
           <option value="makhadzi-family">?guest=The Makhadzi Family (3 seats)</option>
           <option value="lerato">?guest=Lerato Mahlangu (1 seat)</option>
@@ -222,7 +227,11 @@ export default function EngagementInvite({ initialGuestParam }: EngagementInvite
 
       {/* 2. Editorial Deep Mulberry Hero */}
       <header className="hero" id="top">
-        <div className="hero-bg" aria-hidden="true" />
+        <div
+          className="hero-bg"
+          aria-hidden="true"
+          style={{ backgroundImage: `url('${BASE_PATH}/assets/hero-sunset.jpg')` }}
+        />
         <div className="hero-vignette" aria-hidden="true" />
 
         <div className="hero-inner">
@@ -289,7 +298,7 @@ export default function EngagementInvite({ initialGuestParam }: EngagementInvite
 
         <div className="culture-grid">
           <article className="culture-card">
-            <img className="culture-card-img" src="/assets/embrace-deck.jpg" alt="Moipone and Thabo embracing at sunset" />
+            <img className="culture-card-img" src={`${BASE_PATH}/assets/embrace-deck.jpg`} alt="Moipone and Thabo embracing at sunset" />
             <div className="culture-card-body">
               <span className="heritage-tag ndebele">Bride&apos;s Heritage &middot; AmaNdebele</span>
               <h3>Moipone</h3>
@@ -300,7 +309,7 @@ export default function EngagementInvite({ initialGuestParam }: EngagementInvite
           </article>
 
           <article className="culture-card">
-            <img className="culture-card-img" src="/assets/laughing-deck.jpg" alt="Thabo and Moipone laughing together overlooking the valley" />
+            <img className="culture-card-img" src={`${BASE_PATH}/assets/laughing-deck.jpg`} alt="Thabo and Moipone laughing together overlooking the valley" />
             <div className="culture-card-body">
               <span className="heritage-tag venda">Groom&apos;s Heritage &middot; VhaVenda</span>
               <h3>Thabo</h3>
@@ -385,7 +394,10 @@ export default function EngagementInvite({ initialGuestParam }: EngagementInvite
       </div>
 
       {/* 5. Cinematic Reaching-Hands Divider */}
-      <div className="cinematic-banner">
+      <div
+        className="cinematic-banner"
+        style={{ backgroundImage: `url('${BASE_PATH}/assets/hands-horizon.jpg')` }}
+      >
         <p className="cinematic-quote">&ldquo;Two families woven together in sunset gold, laughter, and legacy.&rdquo;</p>
       </div>
 
@@ -515,7 +527,7 @@ export default function EngagementInvite({ initialGuestParam }: EngagementInvite
             </form>
           ) : (
             <div className="rsvp-confirmation">
-              <img src="/assets/hands-sunset.jpg" alt="Thabo and Moipone's hands at sunset" />
+              <img src={`${BASE_PATH}/assets/hands-sunset.jpg`} alt="Thabo and Moipone's hands at sunset" />
               <div className="section-kicker">Response Recorded</div>
               <h3 className="section-title" style={{ fontSize: '2rem' }}>Thank You!</h3>
               <p className="section-lead" style={{ marginBottom: 22 }}>
@@ -651,10 +663,10 @@ export default function EngagementInvite({ initialGuestParam }: EngagementInvite
           <h2 className="section-title">The Engagement Chapter</h2>
         </div>
         <div className="gallery-grid">
-          <img src="/assets/roses-color.jpg" alt="Thabo and Moipone smiling surrounded by crimson roses" />
-          <img src="/assets/bw-ring-shoulder.jpg" alt="Black and white portrait showcasing the engagement ring" />
-          <img src="/assets/hands-sunset.jpg" alt="Hands intertwined with engagement ring at sunset" />
-          <img src="/assets/bw-roses.jpg" alt="Black and white candid moment laughing among roses" />
+          <img src={`${BASE_PATH}/assets/roses-color.jpg`} alt="Thabo and Moipone smiling surrounded by crimson roses" />
+          <img src={`${BASE_PATH}/assets/bw-ring-shoulder.jpg`} alt="Black and white portrait showcasing the engagement ring" />
+          <img src={`${BASE_PATH}/assets/hands-sunset.jpg`} alt="Hands intertwined with engagement ring at sunset" />
+          <img src={`${BASE_PATH}/assets/bw-roses.jpg`} alt="Black and white candid moment laughing among roses" />
         </div>
       </section>
 

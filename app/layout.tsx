@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     title: 'Thabo & Moipone — Engagement Luncheon',
     description: 'A celebration of love, family & heritage.',
     type: 'website',
-    images: [{ url: '/assets/roses-color.jpg', width: 1200, height: 630 }],
+    images: [{ url: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/assets/roses-color.jpg`, width: 1200, height: 630 }],
   },
 };
 
