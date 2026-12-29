@@ -2,23 +2,19 @@
 
 import React, { useEffect, useMemo, useState } from 'react';
 import {
-  DIETARY_OPTIONS,
   DRESS_SWATCHES,
   HOUSEHOLDS,
   Household,
+  REGISTRY_OPTIONS,
   SEATING_TABLES,
   SeatingTable,
+  THEME_CONFIG,
 } from '@/lib/theme';
 
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
-interface MemberResponse {
-  attending: boolean;
-  dietary: string[];
-}
-
 export default function EngagementInvite() {
-  // Envelope reveal state
+  // Opening envelope reveal state
   const [envelopeOpening, setEnvelopeOpening] = useState(false);
   const [envelopeHidden, setEnvelopeHidden] = useState(false);
 
@@ -45,45 +41,24 @@ export default function EngagementInvite() {
     return HOUSEHOLDS[selectedHouseholdKey] ?? HOUSEHOLDS['nomsa-sipho'];
   }, [selectedHouseholdKey, guestParam]);
 
-  // RSVP state keyed by member name
-  const [responses, setResponses] = useState<Record<string, MemberResponse>>({});
-  const [allergyNotes, setAllergyNotes] = useState('');
-  const [songRequest, setSongRequest] = useState('');
+  // Simplified RSVP state: Yes (true) or No (false) keyed by member name
+  const [responses, setResponses] = useState<Record<string, boolean>>({});
   const [submitted, setSubmitted] = useState(false);
 
-  // Dress code swatch state
+  // Colour palette swatch state
   const [activeSwatchIndex, setActiveSwatchIndex] = useState(0);
 
-  // NFC seating plan demo state
+  // Simple on-the-day table finder state
   const [seatQuery, setSeatQuery] = useState('');
   const [selectedTable, setSelectedTable] = useState<SeatingTable | null>(null);
   const [matchedGuest, setMatchedGuest] = useState<string | null>(null);
 
-  const getMemberState = (name: string): MemberResponse =>
-    responses[name] ?? { attending: true, dietary: ['No Restrictions'] };
+  const isAttending = (name: string): boolean => responses[name] ?? true;
 
   const setAttendance = (name: string, attending: boolean) => {
     setResponses((prev) => ({
       ...prev,
-      [name]: { ...getMemberState(name), attending },
-    }));
-  };
-
-  const toggleDietary = (name: string, option: string) => {
-    const current = getMemberState(name).dietary;
-    let next: string[];
-    if (option === 'No Restrictions') {
-      next = ['No Restrictions'];
-    } else {
-      const withoutNone = current.filter((d) => d !== 'No Restrictions');
-      next = withoutNone.includes(option)
-        ? withoutNone.filter((d) => d !== option)
-        : [...withoutNone, option];
-      if (next.length === 0) next = ['No Restrictions'];
-    }
-    setResponses((prev) => ({
-      ...prev,
-      [name]: { ...getMemberState(name), dietary: next },
+      [name]: attending,
     }));
   };
 
@@ -92,21 +67,19 @@ export default function EngagementInvite() {
     setTimeout(() => setEnvelopeHidden(true), 950);
   };
 
-  const attendingMembers = activeHousehold.members.filter(
-    (m) => getMemberState(m).attending
-  );
+  const attendingMembers = activeHousehold.members.filter((m) => isAttending(m));
 
   const icsHref = useMemo(() => {
     const ics = [
       'BEGIN:VCALENDAR',
       'VERSION:2.0',
-      'PRODID:-//Thabo and Moipone//Engagement Luncheon//EN',
+      'PRODID:-//Thabo and Moipone//Lobola Celebration//EN',
       'BEGIN:VEVENT',
-      'SUMMARY:Thabo & Moipone — Engagement Luncheon',
-      'DESCRIPTION:A celebration of love and culture (AmaNdebele x VhaVenda). Final date and venue details to follow.',
-      'LOCATION:Johannesburg / Midrand (TBC)',
-      'DTSTART:20270426T100000Z',
-      'DTEND:20270426T150000Z',
+      'SUMMARY:Thabo & Moipone — Lobola Celebration',
+      'DESCRIPTION:Bright Modern Traditional Lobola Celebration. Time: 12:30 for 13:00.',
+      'LOCATION:112 Summerset Estate, Bluehills, Midrand',
+      'DTSTART:20270424T103000Z',
+      'DTEND:20270424T160000Z',
       'END:VEVENT',
       'END:VCALENDAR',
     ].join('\r\n');
@@ -115,10 +88,15 @@ export default function EngagementInvite() {
 
   const whatsappHref = useMemo(() => {
     const msg = encodeURIComponent(
-      `Hi Thabo & Moipone! We've just submitted our Engagement Luncheon RSVP for ${activeHousehold.label} (${attendingMembers.length} attending). Can't wait to celebrate with you!`
+      `Hi Thabo & Moipone! We've submitted our Lobola Celebration RSVP for ${activeHousehold.label} (${attendingMembers.length} attending).`
     );
     return `https://wa.me/?text=${msg}`;
   }, [activeHousehold.label, attendingMembers.length]);
+
+  const registryWhatsappHref = (title: string) =>
+    `https://wa.me/?text=${encodeURIComponent(
+      `Hi Thabo & Moipone! Regarding your Lobola Celebration Gift Registry (${title}) — we'd love to send a gift.`
+    )}`;
 
   const handleSeatSearch = (value: string) => {
     setSeatQuery(value);
@@ -142,20 +120,20 @@ export default function EngagementInvite() {
 
   return (
     <main>
-      {/* 1. Interactive Envelope & Brass Wax-Seal Reveal */}
+      {/* 1. Opening Envelope Reveal (concise copy) */}
       <div
         className={`envelope-overlay ${envelopeHidden ? 'hidden' : ''}`}
         role="dialog"
-        aria-label="Engagement Luncheon Invitation Reveal"
+        aria-label="Lobola Celebration Invitation Reveal"
       >
         <button
           className="skip-reveal"
           type="button"
           onClick={() => setEnvelopeHidden(true)}
         >
-          Skip Reveal
+          Skip
         </button>
-        <div className="envelope-kicker">AmaNdebele &times; VhaVenda &middot; Engagement Luncheon</div>
+        <div className="envelope-kicker">Lobola Celebration</div>
 
         <div
           className={`envelope-stage ${envelopeOpening ? 'opening' : ''}`}
@@ -191,7 +169,7 @@ export default function EngagementInvite() {
             </div>
             <div className="envelope-card">
               <div className="script-mini">Thabo &amp; Moipone</div>
-              <div className="mini-label">Engagement Luncheon</div>
+              <div className="mini-label">24 April 2027</div>
             </div>
             <div className="envelope-pocket" />
             <div className="envelope-flap" />
@@ -200,10 +178,10 @@ export default function EngagementInvite() {
         </div>
 
         <div className="envelope-guest-tag">
-          <span>Prepared Exclusively For</span>
+          <span>For</span>
           <strong>{activeHousehold.label}</strong>
         </div>
-        <div className="tap-hint">Tap the Brass Seal to Open</div>
+        <div className="tap-hint">Tap to Open</div>
       </div>
 
       {/* Personalized Guest Link Demo Switcher */}
@@ -237,27 +215,27 @@ export default function EngagementInvite() {
         <div className="hero-inner">
           <div className="hero-top">
             <div className="guest-pill">Welcome, {activeHousehold.label}</div>
-            <div className="hero-kicker">Together With Their Families &middot; Engagement Luncheon</div>
+            <div className="hero-kicker">Lobola Celebration</div>
           </div>
 
           <div className="hero-center">
             <h1 className="couple-names">Thabo &amp; Moipone</h1>
-            <p className="hero-subtitle">A celebration of love, family &amp; heritage</p>
+            <p className="hero-subtitle">24 April 2027 &middot; 12:30 for 13:00</p>
             <div className="hero-actions">
-              <a href="#rsvp" className="btn-primary">Confirm Attendance</a>
-              <a href="#seating" className="btn-outline-light">NFC Seating Demo</a>
+              <a href="#rsvp" className="btn-primary">RSVP</a>
+              <a href="#details" className="btn-outline-light">Event Details</a>
             </div>
           </div>
 
           <div className="hero-footer-meta">
-            <span>AmaNdebele &times; VhaVenda Union</span>
-            <span>Date &amp; Venue To Be Confirmed</span>
-            <span>#ThaboAndMoipone</span>
+            <span>{THEME_CONFIG.couple.dateDisplay}</span>
+            <span>{THEME_CONFIG.couple.locationDisplay}</span>
+            <span>{THEME_CONFIG.couple.hashtag}</span>
           </div>
         </div>
       </header>
 
-      {/* AmaNdebele Stepped-Diamond Band */}
+      {/* Geometric Decorative Band */}
       <svg className="ndebele-band" viewBox="0 0 1200 22" preserveAspectRatio="none" aria-hidden="true">
         <defs>
           <pattern id="ndebeleStripH" width="80" height="22" patternUnits="userSpaceOnUse">
@@ -275,53 +253,7 @@ export default function EngagementInvite() {
         <rect width="1200" height="22" fill="url(#ndebeleStripH)" />
       </svg>
 
-      {/* 3. Two Cultures, One Celebration */}
-      <section className="content-section" id="story">
-        <div className="section-header">
-          <div className="section-kicker">Two Cultures &middot; One Celebration</div>
-          <h2 className="section-title">Honoring Where We Come From</h2>
-          <svg className="venda-divider" viewBox="0 0 360 18" aria-hidden="true">
-            <defs>
-              <pattern id="vendaWeave" width="24" height="18" patternUnits="userSpaceOnUse">
-                <rect width="24" height="18" fill="#FAF4EC" />
-                <polyline points="0,14 6,4 12,14 18,4 24,14" fill="none" stroke="#1A1615" strokeWidth="2.2" />
-                <polyline points="0,9 6,16 12,9 18,16 24,9" fill="none" stroke="#D8B88C" strokeWidth="2.2" />
-                <line x1="12" y1="2" x2="12" y2="16" stroke="#C93322" strokeWidth="1.4" />
-              </pattern>
-            </defs>
-            <rect x="0" y="1" width="360" height="16" rx="8" fill="url(#vendaWeave)" stroke="#C69C53" strokeWidth="1" />
-          </svg>
-          <p className="section-lead">
-            Before the wedding celebrations unfold, we are gathering our dearest family and friends for an intimate afternoon luncheon uniting AmaNdebele artistry and VhaVenda warmth.
-          </p>
-        </div>
-
-        <div className="culture-grid">
-          <article className="culture-card">
-            <img className="culture-card-img" src={`${BASE_PATH}/assets/ndebele-cloth.jpg`} alt="AmaNdebele heritage cloth featuring architectural beadwork geometry and burnished brass idzilla accents" />
-            <div className="culture-card-body">
-              <span className="heritage-tag ndebele">Bride&apos;s Heritage &middot; AmaNdebele</span>
-              <h3>Moipone</h3>
-              <p>
-                Inspired by the architectural symmetry of AmaNdebele beadwork, stepped-diamond framing, and the luminous gleam of burnished brass <em>idzilla</em> rings—bringing bold joy and timeless craft to our table.
-              </p>
-            </div>
-          </article>
-
-          <article className="culture-card">
-            <img className="culture-card-img" src={`${BASE_PATH}/assets/venda-cloth.jpg`} alt="VhaVenda Minwenda heritage striped cloth with woven mufaro basketry motif" />
-            <div className="culture-card-body">
-              <span className="heritage-tag venda">Groom&apos;s Heritage &middot; VhaVenda</span>
-              <h3>Thabo</h3>
-              <p>
-                Rooted in VhaVenda grace, intricate woven basketry rhythms, vibrant <em>Minwenda</em> artistry, and the spirit of welcoming two families together in celebration, music, and gratitude.
-              </p>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      {/* 4. Luncheon Details Stationery Card */}
+      {/* 3. Celebration Details Stationery Card */}
       <div className="details-wrapper" id="details">
         <div className="stationery-card">
           <svg className="ndebele-side-strip" viewBox="0 0 22 600" preserveAspectRatio="none" aria-hidden="true">
@@ -340,49 +272,49 @@ export default function EngagementInvite() {
           </svg>
 
           <div className="stationery-inner">
-            <div className="section-kicker">The Details</div>
-            <h2 className="section-title">Engagement Luncheon</h2>
-            <p className="section-lead">An afternoon of sunset florals, fine dining, heartfelt toasts, and music.</p>
+            <div className="section-kicker">The Celebration</div>
+            <h2 className="section-title">Lobola Celebration</h2>
+            <p className="section-lead">Join us as we celebrate love, family, and a joyful new beginning.</p>
 
             <div className="details-grid">
               <div className="detail-box">
                 <div className="detail-icon" aria-hidden="true">&#9734;</div>
                 <div>
-                  <small>Date &amp; Arrival</small>
-                  <strong>Date To Be Confirmed</strong>
-                  <span>Welcome drinks followed by seated luncheon</span>
+                  <small>Date</small>
+                  <strong>24 April 2027</strong>
+                  <span>Saturday afternoon celebration</span>
+                </div>
+              </div>
+
+              <div className="detail-box">
+                <div className="detail-icon" aria-hidden="true">&#9200;</div>
+                <div>
+                  <small>Time</small>
+                  <strong>12:30 for 13:00</strong>
+                  <span>Guests seated promptly by 13:00</span>
                 </div>
               </div>
 
               <div className="detail-box">
                 <div className="detail-icon" aria-hidden="true">&#9678;</div>
                 <div>
-                  <small>Venue</small>
-                  <strong>Venue To Be Confirmed</strong>
-                  <span>Johannesburg / Midrand &middot; Pin shared upon confirmation</span>
+                  <small>Location</small>
+                  <strong>112 Summerset Estate</strong>
+                  <span>Bluehills, Midrand</span>
                 </div>
               </div>
 
               <div className="detail-box">
                 <div className="detail-icon" aria-hidden="true">&#10023;</div>
                 <div>
-                  <small>Dress Code</small>
-                  <strong>Sunset Botanical Elegance</strong>
-                  <span>Elegant Traditional or Formal in our coral, berry &amp; warm sunset palette</span>
-                </div>
-              </div>
-
-              <div className="detail-box">
-                <div className="detail-icon" aria-hidden="true">&#9834;</div>
-                <div>
-                  <small>Dining &amp; Toasts</small>
-                  <strong>Three-Course Garden Luncheon</strong>
-                  <span>Please share individual dietary &amp; allergy needs below</span>
+                  <small>Theme</small>
+                  <strong>Bright Modern Traditional</strong>
+                  <span>Vibrant traditional &amp; modern attire in our colour palette</span>
                 </div>
               </div>
             </div>
 
-            <a className="btn-secondary" href={icsHref} download="Thabo-Moipone-Engagement-Luncheon.ics">
+            <a className="btn-secondary" href={icsHref} download="Thabo-Moipone-Lobola-Celebration.ics">
               Save the Date (.ics Calendar)
             </a>
           </div>
@@ -393,7 +325,7 @@ export default function EngagementInvite() {
         </div>
       </div>
 
-      {/* 5. Cinematic Reaching-Hands Divider */}
+      {/* 4. Cinematic Reaching-Hands Divider */}
       <div
         className="cinematic-banner"
         style={{ backgroundImage: `url('${BASE_PATH}/assets/hands-horizon.jpg')` }}
@@ -401,39 +333,45 @@ export default function EngagementInvite() {
         <p className="cinematic-quote">&ldquo;Two families woven together in sunset gold, laughter, and legacy.&rdquo;</p>
       </div>
 
-      {/* 6. Interactive Dress Code Lookbook */}
+      {/* 5. Theme & Colour Palette */}
       <section className="content-section" id="dresscode">
         <div className="section-header">
-          <div className="section-kicker">Attire Inspiration</div>
-          <h2 className="section-title">Sunset Botanical Palette</h2>
+          <div className="section-kicker">Dress Code &amp; Colour Palette</div>
+          <h2 className="section-title">Bright Modern Traditional</h2>
           <p className="section-lead">
-            Tap any swatch below for styling guidance—traditional AmaNdebele or VhaVenda attire and modern formal silhouettes are equally celebrated.
+            Celebrate in bold, joyful modern traditional attire inspired by our colour palette below. Tap any shade for styling notes.
           </p>
         </div>
 
-        <div className="swatch-grid">
+        <div className="palette-strip" aria-label="Celebration colour palette">
           {DRESS_SWATCHES.map((swatch, idx) => (
             <button
               key={swatch.name}
               type="button"
-              className={`swatch-btn ${activeSwatchIndex === idx ? 'active' : ''}`}
+              className={`palette-tile ${activeSwatchIndex === idx ? 'active' : ''}`}
               onClick={() => setActiveSwatchIndex(idx)}
             >
-              <span className="swatch-dot" style={{ background: swatch.hex }} />
-              {swatch.name}
+              <span className="palette-block" style={{ background: swatch.hex }} />
+              <span className="palette-meta">
+                <strong>{swatch.name}</strong>
+                <small>{swatch.hex}</small>
+              </span>
             </button>
           ))}
         </div>
 
-        <div className="swatch-note">{DRESS_SWATCHES[activeSwatchIndex].note}</div>
+        <div className="swatch-note">
+          <strong>{DRESS_SWATCHES[activeSwatchIndex].name}:</strong>{' '}
+          {DRESS_SWATCHES[activeSwatchIndex].note}
+        </div>
       </section>
 
-      {/* 7. Household-Locked Interactive RSVP */}
+      {/* 6. Simple Yes / No RSVP */}
       <section className="content-section" id="rsvp" style={{ paddingTop: 10 }}>
         <div className="section-header">
           <div className="section-kicker">Kindly Respond</div>
-          <h2 className="section-title">Reserve Your Seats</h2>
-          <p className="section-lead">Your personalized invitation is linked directly to your reserved household seats below.</p>
+          <h2 className="section-title">RSVP</h2>
+          <p className="section-lead">Let us know if you will be joining us.</p>
         </div>
 
         <div className="rsvp-shell">
@@ -450,79 +388,40 @@ export default function EngagementInvite() {
                   <strong>{activeHousehold.label}</strong>
                 </div>
                 <span className="seat-badge">
-                  {activeHousehold.members.length} Reserved{' '}
+                  {activeHousehold.members.length}{' '}
                   {activeHousehold.members.length === 1 ? 'Seat' : 'Seats'}
                 </span>
               </div>
 
               {activeHousehold.members.map((member) => {
-                const state = getMemberState(member);
+                const attending = isAttending(member);
                 return (
                   <div className="guest-row" key={member}>
-                    <div className="guest-row-top">
+                    <div className="guest-row-top" style={{ marginBottom: 0 }}>
                       <span className="guest-row-name">{member}</span>
-                      <div className="attendance-toggle" role="group" aria-label={`Attendance for ${member}`}>
+                      <div className="attendance-toggle" role="group" aria-label={`RSVP for ${member}`}>
                         <button
                           type="button"
-                          className={`yes ${state.attending ? 'active' : ''}`}
+                          className={`yes ${attending ? 'active' : ''}`}
                           onClick={() => setAttendance(member, true)}
                         >
-                          Joyfully Accepts
+                          Yes
                         </button>
                         <button
                           type="button"
-                          className={`no ${!state.attending ? 'active' : ''}`}
+                          className={`no ${!attending ? 'active' : ''}`}
                           onClick={() => setAttendance(member, false)}
                         >
-                          Regretfully Declines
+                          No
                         </button>
                       </div>
-                    </div>
-
-                    <div className="diet-chips" aria-label={`Dietary preferences for ${member}`}>
-                      {DIETARY_OPTIONS.map((opt) => (
-                        <button
-                          key={opt}
-                          type="button"
-                          className={`diet-chip ${state.dietary.includes(opt) ? 'selected' : ''}`}
-                          onClick={() => toggleDietary(member, opt)}
-                        >
-                          {opt}
-                        </button>
-                      ))}
                     </div>
                   </div>
                 );
               })}
 
-              <div className="form-field">
-                <label htmlFor="allergyNotes">Severe Allergies or Additional Notes</label>
-                <input
-                  id="allergyNotes"
-                  type="text"
-                  value={allergyNotes}
-                  onChange={(e) => setAllergyNotes(e.target.value)}
-                  placeholder="e.g., Severe peanut allergy (anaphylactic) or high chair needed"
-                />
-              </div>
-
-              <div className="form-field">
-                <label htmlFor="songRequest">Luncheon Playlist Request</label>
-                <input
-                  id="songRequest"
-                  type="text"
-                  value={songRequest}
-                  onChange={(e) => setSongRequest(e.target.value)}
-                  placeholder="Artist & Song Title that gets you smiling"
-                />
-              </div>
-
-              <p className="popia-note">
-                Privacy notice: Any dietary or allergen information shared above is collected with your consent solely to share with our luncheon caterer and venue team, and will be deleted after the celebration.
-              </p>
-
-              <button className="btn-primary" type="submit" style={{ width: '100%' }}>
-                Submit Luncheon RSVP
+              <button className="btn-primary" type="submit" style={{ width: '100%', marginTop: 10 }}>
+                Submit RSVP
               </button>
             </form>
           ) : (
@@ -532,17 +431,15 @@ export default function EngagementInvite() {
               <h3 className="section-title" style={{ fontSize: '2rem' }}>Thank You!</h3>
               <p className="section-lead" style={{ marginBottom: 22 }}>
                 {attendingMembers.length > 0
-                  ? `We can't wait to celebrate with ${attendingMembers.join(' & ')}! ${
-                      songRequest ? `Your song request ("${songRequest}") has been noted for the luncheon playlist.` : ''
-                    }`
-                  : 'Thank you for letting us know—we will miss celebrating with you in person.'}
+                  ? `We can't wait to celebrate with ${attendingMembers.join(' & ')} on 24 April 2027!`
+                  : 'Thank you for letting us know—we will miss celebrating with you.'}
               </p>
               <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
                 <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="btn-primary">
-                  Send Note on WhatsApp
+                  Confirm on WhatsApp
                 </a>
                 <button type="button" className="btn-secondary" onClick={() => setSubmitted(false)}>
-                  Update Response
+                  Update RSVP
                 </button>
               </div>
             </div>
@@ -550,121 +447,122 @@ export default function EngagementInvite() {
         </div>
       </section>
 
-      {/* 8. Interactive NFC Seating Plan Demo */}
-      <section className="nfc-section" id="seating">
-        <div className="nfc-container">
+      {/* 7. Gift Registry Panel */}
+      <section className="registry-wrapper" id="registry">
+        <div className="content-section" style={{ paddingTop: 0, paddingBottom: 0 }}>
           <div className="section-header">
-            <div className="section-kicker">Day-Of Experience Preview</div>
-            <h2 className="section-title">Tap-to-Find-Your-Seat (NFC Demo)</h2>
+            <div className="section-kicker">Gifts &amp; Blessings</div>
+            <h2 className="section-title">Gift Registry</h2>
             <p className="section-lead">
-              When guests tap the brass NFC medallion on the luncheon seating board, this lightweight map opens instantly—even on low venue Wi-Fi.
+              Your presence at our Lobola Celebration is the greatest gift. Should you wish to bless our home, here are a few thoughtful ways.
             </p>
           </div>
 
-          <div className="nfc-grid">
-            <div className="nfc-search-panel">
-              <div className="nfc-badge-row">&#9673; NTAG213 Tap Ready &middot; QR Fallback Paired</div>
-              <input
-                type="search"
-                className="nfc-input"
-                value={seatQuery}
-                onChange={(e) => handleSeatSearch(e.target.value)}
-                placeholder="Type a guest name (e.g. Nomsa, Lerato, Kabelo)..."
-                aria-label="Search guest name for seating plan"
-              />
-
-              <div className="sample-chips">
-                {['Nomsa', 'Kabelo', 'Lerato', 'Tshilidzi', 'Bongani'].map((sample) => (
-                  <button
-                    key={sample}
-                    type="button"
-                    className="sample-chip"
-                    onClick={() => handleSeatSearch(sample)}
-                  >
-                    {sample}
-                  </button>
-                ))}
-              </div>
-
-              <div className="seat-result">
-                {selectedTable ? (
-                  <>
-                    <small>{matchedGuest ? `Seat Found for ${matchedGuest}` : 'Selected Table'}</small>
-                    <h4>{selectedTable.name}</h4>
-                    <p style={{ fontSize: '0.88rem', color: 'var(--color-ink-muted)' }}>
-                      <strong>Tablemates:</strong> {selectedTable.guests.join(', ')}
-                    </p>
-                  </>
-                ) : seatQuery.trim() ? (
-                  <>
-                    <small>No Match Yet</small>
-                    <h4>Check Spelling</h4>
-                    <p style={{ fontSize: '0.88rem', color: 'var(--color-ink-muted)' }}>
-                      Try one of the sample guests above (Nomsa, Kabelo, Lerato, Tshilidzi, Bongani).
-                    </p>
-                  </>
+          <div className="registry-grid">
+            {REGISTRY_OPTIONS.map((item) => (
+              <article className="registry-card" key={item.title}>
+                <small className="registry-tag">{item.subtitle}</small>
+                <h3>{item.title}</h3>
+                <p>{item.detail}</p>
+                {item.href ? (
+                  <a href={item.href} className="btn-secondary">
+                    {item.actionLabel}
+                  </a>
                 ) : (
-                  <>
-                    <small>Interactive Table Lookup</small>
-                    <h4>Search or Tap a Table</h4>
-                    <p style={{ fontSize: '0.9rem', color: 'var(--color-ink-muted)' }}>
-                      Try tapping any sample guest chip above or clicking a woven table ring on the floor plan to preview the live highlight.
-                    </p>
-                  </>
+                  <a
+                    href={registryWhatsappHref(item.title)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-secondary"
+                  >
+                    {item.actionLabel}
+                  </a>
                 )}
-              </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 8. Simpler On-the-Day Table Finder */}
+      <section className="nfc-section" id="seating">
+        <div className="nfc-container" style={{ maxWidth: 680 }}>
+          <div className="section-header" style={{ marginBottom: 32 }}>
+            <div className="section-kicker">On The Day</div>
+            <h2 className="section-title">Find Your Table</h2>
+            <p className="section-lead">
+              Enter your name below to see your table number for the day.
+            </p>
+          </div>
+
+          <div className="nfc-search-panel">
+            <input
+              type="search"
+              className="nfc-input"
+              value={seatQuery}
+              onChange={(e) => handleSeatSearch(e.target.value)}
+              placeholder="Search your name (e.g. Nomsa, Lerato, Kabelo)..."
+              aria-label="Search your name to find your table"
+            />
+
+            <div className="sample-chips" aria-label="Quick table preview">
+              {SEATING_TABLES.map((t) => (
+                <button
+                  key={t.table}
+                  type="button"
+                  className={`sample-chip ${selectedTable?.table === t.table ? 'active' : ''}`}
+                  onClick={() => {
+                    setSelectedTable(t);
+                    setMatchedGuest(null);
+                  }}
+                >
+                  {t.name}
+                </button>
+              ))}
             </div>
 
-            <div className="floorplan-card">
-              <svg className="floorplan-svg" viewBox="0 0 520 340" role="img" aria-label="Interactive luncheon seating floor plan">
-                <rect x="8" y="8" width="504" height="324" rx="14" fill="#FAF4EC" stroke="#C69C53" strokeWidth="1.5" strokeDasharray="4 4" />
-                <rect x="160" y="24" width="200" height="40" rx="20" fill="#4A1827" stroke="#C69C53" strokeWidth="2" />
-                <text x="260" y="49" textAnchor="middle" fill="#FAF4EC" fontFamily="Cormorant Garamond, serif" fontSize="16" fontWeight="600">
-                  Thabo &amp; Moipone
-                </text>
-
-                {SEATING_TABLES.map((t) => {
-                  const isHighlighted = selectedTable?.table === t.table;
-                  return (
-                    <g
-                      key={t.table}
-                      className={`table-node ${isHighlighted ? 'highlighted' : ''}`}
-                      transform={`translate(${t.x}, ${t.y})`}
-                      onClick={() => {
-                        setSelectedTable(t);
-                        setMatchedGuest(null);
-                      }}
-                    >
-                      <circle className="table-ring" r="36" fill="#EFE3D4" stroke="#C69C53" strokeWidth="2.5" />
-                      <circle r="30" fill="none" stroke="#1A1615" strokeWidth="1" strokeDasharray="3 3" />
-                      <text className="table-num" y="-2" textAnchor="middle" fill="#A8263D" fontFamily="Cormorant Garamond, serif" fontSize="22" fontWeight="700">
-                        {t.table}
-                      </text>
-                      <text y="14" textAnchor="middle" fill="#6B5853" fontSize="9" letterSpacing="1">
-                        {t.shortLabel}
-                      </text>
-                    </g>
-                  );
-                })}
-
-                <text x="260" y="316" textAnchor="middle" fill="#6B5853" fontSize="10" letterSpacing="2">
-                  GARDEN TERRACE &middot; ENTRANCE
-                </text>
-              </svg>
+            <div className="seat-result">
+              {selectedTable ? (
+                <>
+                  <small>{matchedGuest ? `Welcome, ${matchedGuest}` : 'Selected Table'}</small>
+                  <h4>{selectedTable.name}</h4>
+                  <p style={{ fontSize: '0.9rem', color: 'var(--color-ink-muted)' }}>
+                    <strong>Seated together:</strong> {selectedTable.guests.join(', ')}
+                  </p>
+                </>
+              ) : seatQuery.trim() ? (
+                <>
+                  <small>Not Found</small>
+                  <h4>Try Another Spelling</h4>
+                  <p style={{ fontSize: '0.88rem', color: 'var(--color-ink-muted)' }}>
+                    Search your first or last name, or tap a table above.
+                  </p>
+                </>
+              ) : (
+                <>
+                  <small>Ready for 24 April 2027</small>
+                  <h4>Type Your Name Above</h4>
+                  <p style={{ fontSize: '0.9rem', color: 'var(--color-ink-muted)' }}>
+                    Your table assignment will appear here instantly.
+                  </p>
+                </>
+              )}
             </div>
           </div>
         </div>
       </section>
 
-      {/* 9. Engagement Gallery */}
+      {/* 9. Couple Gallery (All Pictures Preserved) */}
       <section className="content-section" id="gallery">
         <div className="section-header">
           <div className="section-kicker">Moments</div>
-          <h2 className="section-title">The Engagement Chapter</h2>
+          <h2 className="section-title">Thabo &amp; Moipone</h2>
         </div>
-        <div className="gallery-grid">
+        <div className="gallery-grid gallery-grid-six">
           <img src={`${BASE_PATH}/assets/roses-color.jpg`} alt="Thabo and Moipone smiling surrounded by crimson roses" />
+          <img src={`${BASE_PATH}/assets/embrace-deck.jpg`} alt="Moipone and Thabo embracing at sunset" />
           <img src={`${BASE_PATH}/assets/bw-ring-shoulder.jpg`} alt="Black and white portrait showcasing the engagement ring" />
+          <img src={`${BASE_PATH}/assets/laughing-deck.jpg`} alt="Thabo and Moipone laughing together overlooking the valley" />
           <img src={`${BASE_PATH}/assets/hands-sunset.jpg`} alt="Hands intertwined with engagement ring at sunset" />
           <img src={`${BASE_PATH}/assets/bw-roses.jpg`} alt="Black and white candid moment laughing among roses" />
         </div>
@@ -672,12 +570,13 @@ export default function EngagementInvite() {
 
       <footer>
         <div className="footer-script">Thabo &amp; Moipone</div>
-        <p>Engagement Luncheon &middot; Sunset Botanical Heritage (Next.js App Router)</p>
+        <p>Lobola Celebration &middot; 24 April 2027 &middot; 112 Summerset Estate, Bluehills, Midrand</p>
       </footer>
 
       <nav className="mobile-sticky" aria-label="Quick navigation">
         <a href="#details">Details</a>
-        <a href="#seating">Find Seat</a>
+        <a href="#registry">Registry</a>
+        <a href="#seating">Table</a>
         <a href="#rsvp" className="cta">RSVP</a>
       </nav>
     </main>

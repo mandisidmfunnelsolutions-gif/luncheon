@@ -32,16 +32,16 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: 'Thabo & Moipone — Engagement Luncheon',
+  title: 'Thabo & Moipone — Lobola Celebration',
   description:
-    'A celebration of love and culture (AmaNdebele × VhaVenda). You are warmly invited to our Engagement Luncheon.',
+    'You are warmly invited to Thabo & Moipone’s Lobola Celebration on 24 April 2027 at 112 Summerset Estate, Bluehills, Midrand.',
   robots: {
     index: false,
     follow: false,
   },
   openGraph: {
-    title: 'Thabo & Moipone — Engagement Luncheon',
-    description: 'A celebration of love, family & heritage.',
+    title: 'Thabo & Moipone — Lobola Celebration',
+    description: '24 April 2027 · 12:30 for 13:00 · 112 Summerset Estate, Bluehills, Midrand.',
     type: 'website',
     images: [{ url: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/assets/roses-color.jpg`, width: 1200, height: 630 }],
   },

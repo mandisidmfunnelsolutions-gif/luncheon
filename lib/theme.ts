@@ -7,9 +7,6 @@ export interface Household {
 export interface SeatingTable {
   table: number;
   name: string;
-  shortLabel: string;
-  x: number;
-  y: number;
   guests: string[];
 }
 
@@ -19,15 +16,25 @@ export interface DressSwatch {
   note: string;
 }
 
+export interface RegistryOption {
+  title: string;
+  subtitle: string;
+  detail: string;
+  actionLabel: string;
+  href?: string;
+}
+
 export const THEME_CONFIG = {
-  themeId: 'sunset-botanical-ndebele-venda',
+  themeId: 'bright-modern-traditional',
   couple: {
     groom: 'Thabo',
     bride: 'Moipone',
-    groomHeritage: 'VhaVenda',
-    brideHeritage: 'AmaNdebele',
     hashtag: '#ThaboAndMoipone',
-    eventTitle: 'Engagement Luncheon',
+    eventTitle: 'Lobola Celebration',
+    dateDisplay: '24 April 2027',
+    timeDisplay: '12:30 for 13:00',
+    locationDisplay: '112 Summerset Estate, Bluehills, Midrand',
+    themeDisplay: 'Bright Modern Traditional',
   },
   palette: {
     ivory: '#FAF4EC',
@@ -39,7 +46,6 @@ export const THEME_CONFIG = {
     tangerine: '#E8742A',
     peach: '#F4A47E',
     apricot: '#F7CDB5',
-    chartreuse: '#A9B04A',
     brass: '#C69C53',
     indigo: '#3F556B',
     heritageGreen: '#5E7438',
@@ -71,100 +77,95 @@ export const HOUSEHOLDS: Record<string, Household> = {
   },
 };
 
-export const DIETARY_OPTIONS = [
-  'No Restrictions',
-  'Vegetarian',
-  'Vegan',
-  'Halal',
-  'Gluten-Free',
-  'Nut / Dairy Allergy',
-] as const;
-
 export const DRESS_SWATCHES: DressSwatch[] = [
   {
     name: 'Raspberry Dahlia',
     hex: '#A8263D',
-    note: 'Raspberry Dahlia (#A8263D) — Rich berry silk, structured tailoring, or beaded accents that shine in golden-hour photos.',
+    note: 'Rich berry silk, structured tailoring, or modern traditional accents that glow in afternoon light.',
   },
   {
     name: 'Orchid Fuchsia',
     hex: '#D6378A',
-    note: 'Orchid Fuchsia (#D6378A) — Joyful statement dresses, headwraps, or vibrant Minwenda stripe pairings.',
+    note: 'Joyful statement dresses, headwraps, and vibrant contemporary prints.',
   },
   {
     name: 'Coral Charm',
     hex: '#EE6B6E',
-    note: 'Coral Charm (#EE6B6E) — Effortless afternoon garden romance in linen, chiffon, or satin.',
+    note: 'Effortless afternoon garden elegance in flowing silhouettes or crisp linen.',
   },
   {
     name: 'Tangerine',
     hex: '#E8742A',
-    note: 'Tangerine Sunset (#E8742A) — Bold celebratory warmth that pairs beautifully with burnished brass jewelry.',
+    note: 'Bold celebratory warmth that pairs beautifully with burnished gold jewelry.',
   },
   {
-    name: 'Garden Peach',
-    hex: '#F4A47E',
-    note: 'Garden Rose Peach (#F4A47E) — Soft, airy sunset tones ideal for daytime luncheon elegance.',
+    name: 'Marigold Gold',
+    hex: '#E6A825',
+    note: 'Sunlit celebratory yellow for statement pieces, ties, or traditional beadwork.',
   },
   {
     name: 'Burnished Brass',
     hex: '#C69C53',
-    note: 'Idzilla Burnished Brass (#C69C53) — Metallic gold/brass jewelry, cufflinks, and warm neutral accents.',
+    note: 'Warm metallic gold & brass accents, cufflinks, and timeless neutral tones.',
   },
   {
     name: 'Slate Indigo',
     hex: '#3F556B',
-    note: 'Woven Slate Indigo (#3F556B) — A refined cool contrast for suits, pocket squares, and classic tailoring.',
+    note: 'A refined cool contrast for tailored suits, pocket squares, and evening wraps.',
+  },
+];
+
+export const REGISTRY_OPTIONS: RegistryOption[] = [
+  {
+    title: 'Home & Kitchen Wishlist',
+    subtitle: 'Curated Essentials',
+    detail: 'Pieces to help us build a warm, welcoming home together.',
+    actionLabel: 'Request Wishlist Link',
+  },
+  {
+    title: 'Honeymoon & Future Fund',
+    subtitle: 'Experiences & Memories',
+    detail: 'Contribute toward our first chapter together after the celebrations.',
+    actionLabel: 'Send via WhatsApp',
+  },
+  {
+    title: 'On-the-Day Blessing',
+    subtitle: 'In Person',
+    detail: 'A card box will be available at 112 Summerset Estate on the day.',
+    actionLabel: 'View Venue Details',
+    href: '#details',
   },
 ];
 
 export const SEATING_TABLES: SeatingTable[] = [
   {
     table: 1,
-    name: 'Table 1 · Idzilla',
-    shortLabel: 'IDZILLA',
-    x: 105,
-    y: 130,
+    name: 'Table 1',
     guests: ['Nomsa Dlamini', 'Sipho Dlamini', 'Gogo Mahlangu', 'Kabelo Mokoena'],
   },
   {
     table: 2,
-    name: 'Table 2 · Mufaro',
-    shortLabel: 'MUFARO',
-    x: 260,
-    y: 130,
+    name: 'Table 2',
     guests: ['Tshilidzi Makhadzi', 'Vhuhwavho Makhadzi', 'Rofhiwa Makhadzi', 'Ndivhuwo Netshivhuyu'],
   },
   {
     table: 3,
-    name: 'Table 3 · Marula',
-    shortLabel: 'MARULA',
-    x: 415,
-    y: 130,
+    name: 'Table 3',
     guests: ['Bongani Skosana', 'Zanele Skosana', 'Pfarelo Mudau', 'Tendani Mudau'],
   },
   {
     table: 4,
-    name: 'Table 4 · Ijogolo',
-    shortLabel: 'IJOGOLO',
-    x: 105,
-    y: 248,
+    name: 'Table 4',
     guests: ['Lerato Mahlangu', 'Busisiwe Mabena', 'Thandiwe Masango', 'Sibusiso Masango'],
   },
   {
     table: 5,
-    name: 'Table 5 · Tshikona',
-    shortLabel: 'TSHIKONA',
-    x: 260,
-    y: 248,
+    name: 'Table 5',
     guests: ['Mulalo Ramaphosa', 'Zwivhuya Nemavhola', 'Khathutshelo Phadziri'],
   },
   {
     table: 6,
-    name: 'Table 6 · Sunset Garden',
-    shortLabel: 'SUNSET',
-    x: 415,
-    y: 248,
+    name: 'Table 6',
     guests: ['Ayanda Khumalo', 'Tshepo Molefe', 'Karabo Molefe', 'Naledi Nkosi'],
   },
 ];

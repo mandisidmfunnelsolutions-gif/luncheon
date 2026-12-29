@@ -347,12 +347,95 @@ section.content-section { max-width: 1060px; margin: 0 auto; padding: 78px 24px;
 .cinematic-banner::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(44, 13, 22, 0.08) 0%, rgba(44, 13, 22, 0.65) 100%); }
 .cinematic-quote { position: relative; z-index: 2; font-family: var(--font-display), Georgia, serif; font-size: clamp(1.35rem, 3.2vw, 2rem); font-style: italic; color: var(--color-ivory); text-align: center; max-width: 720px; }
 
-/* 8. Dress Code */
-.swatch-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-bottom: 22px; }
-.swatch-btn { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-radius: 999px; background: var(--color-ivory); border: 1px solid var(--color-blush-taupe); cursor: pointer; font-family: inherit; font-size: 0.84rem; color: var(--color-ink); }
-.swatch-btn:hover, .swatch-btn.active { transform: translateY(-2px); border-color: var(--color-brass); box-shadow: 0 8px 20px rgba(45, 34, 32, 0.08); }
-.swatch-dot { width: 22px; height: 22px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, 0.12); flex-shrink: 0; }
+/* 8. Dress Code & Colour Palette */
+.palette-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(126px, 1fr));
+  gap: 12px;
+  margin-bottom: 22px;
+}
+.palette-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 8px;
+  border-radius: 14px;
+  background: var(--color-ivory);
+  border: 1px solid var(--color-blush-taupe);
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.palette-tile:hover,
+.palette-tile.active {
+  transform: translateY(-2px);
+  border-color: var(--color-brass);
+  box-shadow: 0 10px 24px rgba(45, 34, 32, 0.1);
+}
+.palette-tile.active {
+  outline: 2px solid var(--color-raspberry);
+  outline-offset: 1px;
+}
+.palette-block {
+  height: 54px;
+  border-radius: 9px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  margin-bottom: 8px;
+}
+.palette-meta strong {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-oxblood);
+  line-height: 1.25;
+}
+.palette-meta small {
+  display: block;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--color-ink-muted);
+  margin-top: 2px;
+}
 .swatch-note { max-width: 640px; margin: 0 auto; text-align: center; padding: 18px 22px; border-radius: 14px; background: rgba(247, 205, 181, 0.28); border: 1px solid rgba(198, 156, 83, 0.35); color: var(--color-ink); font-size: 0.92rem; }
+
+/* 8b. Gift Registry Panel */
+.registry-wrapper { background: var(--color-champagne); padding: 72px 24px; }
+.registry-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.registry-card {
+  background: var(--color-ivory);
+  border: 1px solid var(--color-brass);
+  border-radius: var(--radius-card);
+  padding: 28px 24px;
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: center;
+}
+.registry-tag {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-raspberry);
+}
+.registry-card h3 {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.55rem;
+  color: var(--color-oxblood);
+  line-height: 1.2;
+}
+.registry-card p {
+  font-size: 0.9rem;
+  color: var(--color-ink-muted);
+  flex: 1;
+}
+.registry-card .btn-secondary {
+  justify-content: center;
+  margin-top: 6px;
+}
 
 /* 9. RSVP */
 .rsvp-shell { max-width: 760px; margin: 0 auto; background: var(--color-ivory); border: 1px solid var(--color-brass); border-radius: var(--radius-card); padding: 38px 32px; box-shadow: var(--shadow-soft); }
@@ -389,7 +472,8 @@ section.content-section { max-width: 1060px; margin: 0 auto; padding: 78px 24px;
 .nfc-input { width: 100%; padding: 13px 16px; border-radius: 12px; border: 1px solid rgba(198, 156, 83, 0.6); background: var(--color-ivory); color: var(--color-ink); font-size: 1rem; outline: none; margin-bottom: 14px; }
 .sample-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
 .sample-chip { background: rgba(250, 244, 236, 0.12); color: var(--color-ivory); border: 1px solid rgba(247, 205, 181, 0.3); padding: 5px 11px; border-radius: 999px; font-size: 0.76rem; cursor: pointer; }
-.sample-chip:hover { background: var(--color-raspberry); border-color: var(--color-raspberry); }
+.sample-chip:hover,
+.sample-chip.active { background: var(--color-raspberry); border-color: var(--color-raspberry); }
 .seat-result { padding: 18px; border-radius: 14px; background: var(--color-ivory); color: var(--color-ink); border-left: 5px solid var(--color-raspberry); }
 .seat-result small { display: block; font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-raspberry); font-weight: 600; }
 .seat-result h4 { font-family: var(--font-display), Georgia, serif; font-size: 1.7rem; color: var(--color-oxblood); margin: 4px 0 6px; }
@@ -402,6 +486,7 @@ section.content-section { max-width: 1060px; margin: 0 auto; padding: 78px 24px;
 
 /* 11. Gallery & Footer */
 .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.gallery-grid-six { grid-template-columns: repeat(3, 1fr); }
 .gallery-grid img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 14px; border: 1px solid rgba(198, 156, 83, 0.35); box-shadow: var(--shadow-soft); display: block; }
 footer { text-align: center; padding: 44px 24px 96px; color: var(--color-ink-muted); font-size: 0.85rem; }
 footer .footer-script { font-family: var(--font-script), Georgia, cursive; font-size: 2.8rem; color: var(--color-raspberry); line-height: 1.1; margin-bottom: 8px; }
@@ -425,7 +510,7 @@ footer .footer-script { font-family: var(--font-script), Georgia, cursive; font-
 .mobile-sticky a.cta { background: var(--color-raspberry); }
 
 @media (max-width: 820px) {
-  .culture-grid, .details-grid, .nfc-grid { grid-template-columns: 1fr; }
+  .culture-grid, .details-grid, .nfc-grid, .registry-grid { grid-template-columns: 1fr; }
   .gallery-grid { grid-template-columns: repeat(2, 1fr); }
   .stationery-card { grid-template-columns: 12px 1fr 12px; }
   .ndebele-side-strip { width: 12px; }
@@ -580,8 +665,9 @@ select,
     padding: 22px 18px;
   }
 
-  /* Horizontal snap rail for dress-code swatches */
-  .swatch-grid {
+  /* Horizontal snap rail for colour palette */
+  .palette-strip {
+    display: flex;
     flex-wrap: nowrap;
     justify-content: flex-start;
     overflow-x: auto;
@@ -593,15 +679,17 @@ select,
     gap: 10px;
   }
 
-  .swatch-grid::-webkit-scrollbar {
+  .palette-strip::-webkit-scrollbar {
     display: none;
   }
 
-  .swatch-btn {
-    flex: 0 0 auto;
+  .palette-tile {
+    flex: 0 0 132px;
     scroll-snap-align: center;
-    min-height: 44px;
-    padding: 10px 16px;
+  }
+
+  .registry-wrapper {
+    padding: 52px 18px;
   }
 
   .swatch-note {
