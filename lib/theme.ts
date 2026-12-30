@@ -1,7 +1,6 @@
-export interface Household {
+export interface GuestPreset {
   id: string;
-  label: string;
-  members: string[];
+  name: string;
 }
 
 export interface DressSwatch {
@@ -29,27 +28,11 @@ export const THEME_CONFIG = {
   },
 } as const;
 
-export const HOUSEHOLDS: Record<string, Household> = {
-  'nomsa-sipho': {
-    id: 'nomsa-sipho',
-    label: 'Nomsa & Sipho',
-    members: ['Nomsa Dlamini', 'Sipho Dlamini'],
-  },
-  'makhadzi-family': {
-    id: 'makhadzi-family',
-    label: 'The Makhadzi Family',
-    members: ['Tshilidzi Makhadzi', 'Vhuhwavho Makhadzi', 'Rofhiwa Makhadzi'],
-  },
-  lerato: {
-    id: 'lerato',
-    label: 'Lerato Mahlangu',
-    members: ['Lerato Mahlangu'],
-  },
-  default: {
-    id: 'default',
-    label: 'Dearest Family & Friends',
-    members: ['Primary Guest', 'Partner / Plus One'],
-  },
+export const GUEST_PRESETS: Record<string, GuestPreset> = {
+  nomsa: { id: 'nomsa', name: 'Nomsa Dlamini' },
+  tshilidzi: { id: 'tshilidzi', name: 'Tshilidzi Makhadzi' },
+  lerato: { id: 'lerato', name: 'Lerato Mahlangu' },
+  default: { id: 'default', name: 'Honoured Guest' },
 };
 
 export const DRESS_SWATCHES: DressSwatch[] = [

@@ -3,8 +3,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   DRESS_SWATCHES,
-  HOUSEHOLDS,
-  Household,
+  GUEST_PRESETS,
   REGISTRY_OPTIONS,
   THEME_CONFIG,
 } from '@/lib/theme';
@@ -15,8 +14,8 @@ export default function EngagementInvite() {
   const [envelopeOpening, setEnvelopeOpening] = useState(false);
   const [envelopeHidden, setEnvelopeHidden] = useState(false);
   const [guestParam, setGuestParam] = useState<string | undefined>(undefined);
-  const [selectedHouseholdKey, setSelectedHouseholdKey] = useState<string>('nomsa-sipho');
-  const [responses, setResponses] = useState<Record<string, boolean>>({});
+  const [selectedGuestKey, setSelectedGuestKey] = useState<string>('nomsa');
+  const [attending, setAttending] = useState<boolean>(true);
   const [submitted, setSubmitted] = useState(false);
   const [activeSwatchIndex, setActiveSwatchIndex] = useState(0);
 
@@ -24,36 +23,21 @@ export default function EngagementInvite() {
     const guest = new URLSearchParams(window.location.search).get('guest')?.trim();
     if (guest) {
       setGuestParam(guest);
-      setSelectedHouseholdKey('custom');
+      setSelectedGuestKey('custom');
     }
   }, []);
 
-  const activeHousehold: Household = useMemo(() => {
-    if (selectedHouseholdKey === 'custom' && guestParam) {
-      return {
-        id: 'custom',
-        label: guestParam,
-        members: [guestParam],
-      };
+  const activeGuestName = useMemo(() => {
+    if (selectedGuestKey === 'custom' && guestParam) {
+      return guestParam;
     }
-    return HOUSEHOLDS[selectedHouseholdKey] ?? HOUSEHOLDS['nomsa-sipho'];
-  }, [selectedHouseholdKey, guestParam]);
-
-  const isAttending = (name: string): boolean => responses[name] ?? true;
-
-  const setAttendance = (name: string, attending: boolean) => {
-    setResponses((prev) => ({
-      ...prev,
-      [name]: attending,
-    }));
-  };
+    return (GUEST_PRESETS[selectedGuestKey] ?? GUEST_PRESETS.nomsa).name;
+  }, [selectedGuestKey, guestParam]);
 
   const handleOpenEnvelope = () => {
     setEnvelopeOpening(true);
     setTimeout(() => setEnvelopeHidden(true), 950);
   };
-
-  const attendingMembers = activeHousehold.members.filter((m) => isAttending(m));
 
   const icsHref = useMemo(() => {
     const ics = [
@@ -73,11 +57,12 @@ export default function EngagementInvite() {
   }, []);
 
   const whatsappHref = useMemo(() => {
+    const statusText = attending ? 'Yes, I will be attending' : 'No, unable to attend';
     const msg = encodeURIComponent(
-      `Hi Thabo & Moipone! We've submitted our Lobola Celebration RSVP for ${activeHousehold.label} (${attendingMembers.length} attending).`
+      `Hi Thabo & Moipone! ${activeGuestName} — Lobola Celebration RSVP: ${statusText}.`
     );
     return `https://wa.me/?text=${msg}`;
-  }, [activeHousehold.label, attendingMembers.length]);
+  }, [activeGuestName, attending]);
 
   const registryWhatsappHref = (title: string) =>
     `https://wa.me/?text=${encodeURIComponent(
@@ -145,27 +130,28 @@ export default function EngagementInvite() {
 
         <div className="envelope-guest-tag">
           <span>For</span>
-          <strong>{activeHousehold.label}</strong>
+          <strong>{activeGuestName}</strong>
         </div>
         <div className="tap-hint">Tap to Open</div>
       </div>
 
       {/* Preview Link Switcher */}
-      <div className="demo-bar" title="Test how unique per-household invite links personalize the page">
+      <div className="demo-bar" title="Test how unique single-guest invite links personalize the page">
         <label htmlFor="guestSwitcher">Preview Link:</label>
         <select
           id="guestSwitcher"
-          value={selectedHouseholdKey}
+          value={selectedGuestKey}
           onChange={(e) => {
-            setSelectedHouseholdKey(e.target.value);
+            setSelectedGuestKey(e.target.value);
+            setAttending(true);
             setSubmitted(false);
           }}
         >
           {guestParam && <option value="custom">?guest={guestParam}</option>}
-          <option value="nomsa-sipho">?guest=Nomsa &amp; Sipho (2 seats)</option>
-          <option value="makhadzi-family">?guest=The Makhadzi Family (3 seats)</option>
-          <option value="lerato">?guest=Lerato Mahlangu (1 seat)</option>
-          <option value="default">General Guest (2 seats)</option>
+          <option value="nomsa">?guest=Nomsa Dlamini</option>
+          <option value="tshilidzi">?guest=Tshilidzi Makhadzi</option>
+          <option value="lerato">?guest=Lerato Mahlangu</option>
+          <option value="default">General Guest</option>
         </select>
       </div>
 
@@ -180,7 +166,7 @@ export default function EngagementInvite() {
 
         <div className="hero-inner">
           <div className="hero-top">
-            <div className="guest-pill">Welcome, {activeHousehold.label}</div>
+            <div className="guest-pill">Welcome, {activeGuestName}</div>
             <div className="hero-kicker">{THEME_CONFIG.couple.eventTitle}</div>
           </div>
 
@@ -352,41 +338,33 @@ export default function EngagementInvite() {
             >
               <div className="household-banner">
                 <div>
-                  <small>Invited Household</small>
-                  <strong>{activeHousehold.label}</strong>
+                  <small>Invited Guest</small>
+                  <strong>{activeGuestName}</strong>
                 </div>
-                <span className="seat-badge">
-                  {activeHousehold.members.length}{' '}
-                  {activeHousehold.members.length === 1 ? 'Seat' : 'Seats'}
-                </span>
+                <span className="seat-badge">1 Reserved Seat</span>
               </div>
 
-              {activeHousehold.members.map((member) => {
-                const attending = isAttending(member);
-                return (
-                  <div className="guest-row" key={member}>
-                    <div className="guest-row-top">
-                      <span className="guest-row-name">{member}</span>
-                      <div className="attendance-toggle" role="group" aria-label={`RSVP for ${member}`}>
-                        <button
-                          type="button"
-                          className={`yes ${attending ? 'active' : ''}`}
-                          onClick={() => setAttendance(member, true)}
-                        >
-                          Yes
-                        </button>
-                        <button
-                          type="button"
-                          className={`no ${!attending ? 'active' : ''}`}
-                          onClick={() => setAttendance(member, false)}
-                        >
-                          No
-                        </button>
-                      </div>
-                    </div>
+              <div className="guest-row">
+                <div className="guest-row-top">
+                  <span className="guest-row-name">Will you attend?</span>
+                  <div className="attendance-toggle" role="group" aria-label={`RSVP for ${activeGuestName}`}>
+                    <button
+                      type="button"
+                      className={`yes ${attending ? 'active' : ''}`}
+                      onClick={() => setAttending(true)}
+                    >
+                      Yes
+                    </button>
+                    <button
+                      type="button"
+                      className={`no ${!attending ? 'active' : ''}`}
+                      onClick={() => setAttending(false)}
+                    >
+                      No
+                    </button>
                   </div>
-                );
-              })}
+                </div>
+              </div>
 
               <button className="btn-primary rsvp-submit" type="submit">
                 Submit RSVP
@@ -398,9 +376,9 @@ export default function EngagementInvite() {
               <div className="section-kicker">Response Recorded</div>
               <h3 className="section-title">Thank You!</h3>
               <p className="section-lead">
-                {attendingMembers.length > 0
-                  ? `We can't wait to celebrate with ${attendingMembers.join(' & ')} on ${THEME_CONFIG.couple.dateDisplay}!`
-                  : 'Thank you for letting us know—we will miss celebrating with you.'}
+                {attending
+                  ? `We can't wait to celebrate with you, ${activeGuestName}, on ${THEME_CONFIG.couple.dateDisplay}!`
+                  : `Thank you for letting us know, ${activeGuestName}—we will miss celebrating with you.`}
               </p>
               <div className="rsvp-confirmation-actions">
                 <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="btn-primary">
