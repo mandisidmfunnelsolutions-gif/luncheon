@@ -1,4 +1,7 @@
 :root {
+  --font-display: 'Cormorant Garamond';
+  --font-script: 'Pinyon Script';
+  --font-sans: 'Plus Jakarta Sans';
   --color-ivory: #FAF4EC;
   --color-champagne: #EFE3D4;
   --color-blush-taupe: #D9C3B8;
