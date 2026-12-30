@@ -6,21 +6,19 @@ import {
   HOUSEHOLDS,
   Household,
   REGISTRY_OPTIONS,
-  SEATING_TABLES,
-  SeatingTable,
   THEME_CONFIG,
 } from '@/lib/theme';
 
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
 export default function EngagementInvite() {
-  // Opening envelope reveal state
   const [envelopeOpening, setEnvelopeOpening] = useState(false);
   const [envelopeHidden, setEnvelopeHidden] = useState(false);
-
-  // Active household (supports ?guest= URL param or demo switcher)
   const [guestParam, setGuestParam] = useState<string | undefined>(undefined);
   const [selectedHouseholdKey, setSelectedHouseholdKey] = useState<string>('nomsa-sipho');
+  const [responses, setResponses] = useState<Record<string, boolean>>({});
+  const [submitted, setSubmitted] = useState(false);
+  const [activeSwatchIndex, setActiveSwatchIndex] = useState(0);
 
   useEffect(() => {
     const guest = new URLSearchParams(window.location.search).get('guest')?.trim();
@@ -40,18 +38,6 @@ export default function EngagementInvite() {
     }
     return HOUSEHOLDS[selectedHouseholdKey] ?? HOUSEHOLDS['nomsa-sipho'];
   }, [selectedHouseholdKey, guestParam]);
-
-  // Simplified RSVP state: Yes (true) or No (false) keyed by member name
-  const [responses, setResponses] = useState<Record<string, boolean>>({});
-  const [submitted, setSubmitted] = useState(false);
-
-  // Colour palette swatch state
-  const [activeSwatchIndex, setActiveSwatchIndex] = useState(0);
-
-  // Simple on-the-day table finder state
-  const [seatQuery, setSeatQuery] = useState('');
-  const [selectedTable, setSelectedTable] = useState<SeatingTable | null>(null);
-  const [matchedGuest, setMatchedGuest] = useState<string | null>(null);
 
   const isAttending = (name: string): boolean => responses[name] ?? true;
 
@@ -98,29 +84,9 @@ export default function EngagementInvite() {
       `Hi Thabo & Moipone! Regarding your Lobola Celebration Gift Registry (${title}) — we'd love to send a gift.`
     )}`;
 
-  const handleSeatSearch = (value: string) => {
-    setSeatQuery(value);
-    const q = value.trim().toLowerCase();
-    if (!q) {
-      setSelectedTable(null);
-      setMatchedGuest(null);
-      return;
-    }
-    for (const table of SEATING_TABLES) {
-      const found = table.guests.find((g) => g.toLowerCase().includes(q));
-      if (found) {
-        setSelectedTable(table);
-        setMatchedGuest(found);
-        return;
-      }
-    }
-    setSelectedTable(null);
-    setMatchedGuest(null);
-  };
-
   return (
     <main>
-      {/* 1. Opening Envelope Reveal (concise copy) */}
+      {/* 1. Opening Envelope Reveal */}
       <div
         className={`envelope-overlay ${envelopeHidden ? 'hidden' : ''}`}
         role="dialog"
@@ -133,7 +99,7 @@ export default function EngagementInvite() {
         >
           Skip
         </button>
-        <div className="envelope-kicker">Lobola Celebration</div>
+        <div className="envelope-kicker">{THEME_CONFIG.couple.eventTitle}</div>
 
         <div
           className={`envelope-stage ${envelopeOpening ? 'opening' : ''}`}
@@ -169,7 +135,7 @@ export default function EngagementInvite() {
             </div>
             <div className="envelope-card">
               <div className="script-mini">Thabo &amp; Moipone</div>
-              <div className="mini-label">24 April 2027</div>
+              <div className="mini-label">{THEME_CONFIG.couple.dateDisplay}</div>
             </div>
             <div className="envelope-pocket" />
             <div className="envelope-flap" />
@@ -184,7 +150,7 @@ export default function EngagementInvite() {
         <div className="tap-hint">Tap to Open</div>
       </div>
 
-      {/* Personalized Guest Link Demo Switcher */}
+      {/* Preview Link Switcher */}
       <div className="demo-bar" title="Test how unique per-household invite links personalize the page">
         <label htmlFor="guestSwitcher">Preview Link:</label>
         <select
@@ -215,12 +181,14 @@ export default function EngagementInvite() {
         <div className="hero-inner">
           <div className="hero-top">
             <div className="guest-pill">Welcome, {activeHousehold.label}</div>
-            <div className="hero-kicker">Lobola Celebration</div>
+            <div className="hero-kicker">{THEME_CONFIG.couple.eventTitle}</div>
           </div>
 
           <div className="hero-center">
             <h1 className="couple-names">Thabo &amp; Moipone</h1>
-            <p className="hero-subtitle">24 April 2027 &middot; 12:30 for 13:00</p>
+            <p className="hero-subtitle">
+              {THEME_CONFIG.couple.dateDisplay} &middot; {THEME_CONFIG.couple.timeDisplay}
+            </p>
             <div className="hero-actions">
               <a href="#rsvp" className="btn-primary">RSVP</a>
               <a href="#details" className="btn-outline-light">Event Details</a>
@@ -273,7 +241,7 @@ export default function EngagementInvite() {
 
           <div className="stationery-inner">
             <div className="section-kicker">The Celebration</div>
-            <h2 className="section-title">Lobola Celebration</h2>
+            <h2 className="section-title">{THEME_CONFIG.couple.eventTitle}</h2>
             <p className="section-lead">Join us as we celebrate love, family, and a joyful new beginning.</p>
 
             <div className="details-grid">
@@ -281,7 +249,7 @@ export default function EngagementInvite() {
                 <div className="detail-icon" aria-hidden="true">&#9734;</div>
                 <div>
                   <small>Date</small>
-                  <strong>24 April 2027</strong>
+                  <strong>{THEME_CONFIG.couple.dateDisplay}</strong>
                   <span>Saturday afternoon celebration</span>
                 </div>
               </div>
@@ -290,7 +258,7 @@ export default function EngagementInvite() {
                 <div className="detail-icon" aria-hidden="true">&#9200;</div>
                 <div>
                   <small>Time</small>
-                  <strong>12:30 for 13:00</strong>
+                  <strong>{THEME_CONFIG.couple.timeDisplay}</strong>
                   <span>Guests seated promptly by 13:00</span>
                 </div>
               </div>
@@ -308,7 +276,7 @@ export default function EngagementInvite() {
                 <div className="detail-icon" aria-hidden="true">&#10023;</div>
                 <div>
                   <small>Theme</small>
-                  <strong>Bright Modern Traditional</strong>
+                  <strong>{THEME_CONFIG.couple.themeDisplay}</strong>
                   <span>Vibrant traditional &amp; modern attire in our colour palette</span>
                 </div>
               </div>
@@ -325,7 +293,7 @@ export default function EngagementInvite() {
         </div>
       </div>
 
-      {/* 4. Cinematic Reaching-Hands Divider */}
+      {/* 4. Cinematic Banner */}
       <div
         className="cinematic-banner"
         style={{ backgroundImage: `url('${BASE_PATH}/assets/hands-horizon.jpg')` }}
@@ -337,7 +305,7 @@ export default function EngagementInvite() {
       <section className="content-section" id="dresscode">
         <div className="section-header">
           <div className="section-kicker">Dress Code &amp; Colour Palette</div>
-          <h2 className="section-title">Bright Modern Traditional</h2>
+          <h2 className="section-title">{THEME_CONFIG.couple.themeDisplay}</h2>
           <p className="section-lead">
             Celebrate in bold, joyful modern traditional attire inspired by our colour palette below. Tap any shade for styling notes.
           </p>
@@ -367,7 +335,7 @@ export default function EngagementInvite() {
       </section>
 
       {/* 6. Simple Yes / No RSVP */}
-      <section className="content-section" id="rsvp" style={{ paddingTop: 10 }}>
+      <section className="content-section rsvp-section" id="rsvp">
         <div className="section-header">
           <div className="section-kicker">Kindly Respond</div>
           <h2 className="section-title">RSVP</h2>
@@ -397,7 +365,7 @@ export default function EngagementInvite() {
                 const attending = isAttending(member);
                 return (
                   <div className="guest-row" key={member}>
-                    <div className="guest-row-top" style={{ marginBottom: 0 }}>
+                    <div className="guest-row-top">
                       <span className="guest-row-name">{member}</span>
                       <div className="attendance-toggle" role="group" aria-label={`RSVP for ${member}`}>
                         <button
@@ -420,7 +388,7 @@ export default function EngagementInvite() {
                 );
               })}
 
-              <button className="btn-primary" type="submit" style={{ width: '100%', marginTop: 10 }}>
+              <button className="btn-primary rsvp-submit" type="submit">
                 Submit RSVP
               </button>
             </form>
@@ -428,13 +396,13 @@ export default function EngagementInvite() {
             <div className="rsvp-confirmation">
               <img src={`${BASE_PATH}/assets/hands-sunset.jpg`} alt="Thabo and Moipone's hands at sunset" />
               <div className="section-kicker">Response Recorded</div>
-              <h3 className="section-title" style={{ fontSize: '2rem' }}>Thank You!</h3>
-              <p className="section-lead" style={{ marginBottom: 22 }}>
+              <h3 className="section-title">Thank You!</h3>
+              <p className="section-lead">
                 {attendingMembers.length > 0
-                  ? `We can't wait to celebrate with ${attendingMembers.join(' & ')} on 24 April 2027!`
+                  ? `We can't wait to celebrate with ${attendingMembers.join(' & ')} on ${THEME_CONFIG.couple.dateDisplay}!`
                   : 'Thank you for letting us know—we will miss celebrating with you.'}
               </p>
-              <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
+              <div className="rsvp-confirmation-actions">
                 <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="btn-primary">
                   Confirm on WhatsApp
                 </a>
@@ -449,7 +417,7 @@ export default function EngagementInvite() {
 
       {/* 7. Gift Registry Panel */}
       <section className="registry-wrapper" id="registry">
-        <div className="content-section" style={{ paddingTop: 0, paddingBottom: 0 }}>
+        <div className="content-section">
           <div className="section-header">
             <div className="section-kicker">Gifts &amp; Blessings</div>
             <h2 className="section-title">Gift Registry</h2>
@@ -484,81 +452,13 @@ export default function EngagementInvite() {
         </div>
       </section>
 
-      {/* 8. Simpler On-the-Day Table Finder */}
-      <section className="nfc-section" id="seating">
-        <div className="nfc-container" style={{ maxWidth: 680 }}>
-          <div className="section-header" style={{ marginBottom: 32 }}>
-            <div className="section-kicker">On The Day</div>
-            <h2 className="section-title">Find Your Table</h2>
-            <p className="section-lead">
-              Enter your name below to see your table number for the day.
-            </p>
-          </div>
-
-          <div className="nfc-search-panel">
-            <input
-              type="search"
-              className="nfc-input"
-              value={seatQuery}
-              onChange={(e) => handleSeatSearch(e.target.value)}
-              placeholder="Search your name (e.g. Nomsa, Lerato, Kabelo)..."
-              aria-label="Search your name to find your table"
-            />
-
-            <div className="sample-chips" aria-label="Quick table preview">
-              {SEATING_TABLES.map((t) => (
-                <button
-                  key={t.table}
-                  type="button"
-                  className={`sample-chip ${selectedTable?.table === t.table ? 'active' : ''}`}
-                  onClick={() => {
-                    setSelectedTable(t);
-                    setMatchedGuest(null);
-                  }}
-                >
-                  {t.name}
-                </button>
-              ))}
-            </div>
-
-            <div className="seat-result">
-              {selectedTable ? (
-                <>
-                  <small>{matchedGuest ? `Welcome, ${matchedGuest}` : 'Selected Table'}</small>
-                  <h4>{selectedTable.name}</h4>
-                  <p style={{ fontSize: '0.9rem', color: 'var(--color-ink-muted)' }}>
-                    <strong>Seated together:</strong> {selectedTable.guests.join(', ')}
-                  </p>
-                </>
-              ) : seatQuery.trim() ? (
-                <>
-                  <small>Not Found</small>
-                  <h4>Try Another Spelling</h4>
-                  <p style={{ fontSize: '0.88rem', color: 'var(--color-ink-muted)' }}>
-                    Search your first or last name, or tap a table above.
-                  </p>
-                </>
-              ) : (
-                <>
-                  <small>Ready for 24 April 2027</small>
-                  <h4>Type Your Name Above</h4>
-                  <p style={{ fontSize: '0.9rem', color: 'var(--color-ink-muted)' }}>
-                    Your table assignment will appear here instantly.
-                  </p>
-                </>
-              )}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 9. Couple Gallery (All Pictures Preserved) */}
+      {/* 8. Couple Gallery */}
       <section className="content-section" id="gallery">
         <div className="section-header">
           <div className="section-kicker">Moments</div>
           <h2 className="section-title">Thabo &amp; Moipone</h2>
         </div>
-        <div className="gallery-grid gallery-grid-six">
+        <div className="gallery-grid">
           <img src={`${BASE_PATH}/assets/roses-color.jpg`} alt="Thabo and Moipone smiling surrounded by crimson roses" />
           <img src={`${BASE_PATH}/assets/embrace-deck.jpg`} alt="Moipone and Thabo embracing at sunset" />
           <img src={`${BASE_PATH}/assets/bw-ring-shoulder.jpg`} alt="Black and white portrait showcasing the engagement ring" />
@@ -570,13 +470,16 @@ export default function EngagementInvite() {
 
       <footer>
         <div className="footer-script">Thabo &amp; Moipone</div>
-        <p>Lobola Celebration &middot; 24 April 2027 &middot; 112 Summerset Estate, Bluehills, Midrand</p>
+        <p>
+          {THEME_CONFIG.couple.eventTitle} &middot; {THEME_CONFIG.couple.dateDisplay} &middot;{' '}
+          {THEME_CONFIG.couple.locationDisplay}
+        </p>
       </footer>
 
       <nav className="mobile-sticky" aria-label="Quick navigation">
         <a href="#details">Details</a>
+        <a href="#dresscode">Palette</a>
         <a href="#registry">Registry</a>
-        <a href="#seating">Table</a>
         <a href="#rsvp" className="cta">RSVP</a>
       </nav>
     </main>

@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#4A1827" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Find Your Table — Thabo &amp; Moipone</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --ivory: #FAF4EC;
+      --champagne: #EFE3D4;
+      --mulberry: #4A1827;
+      --mulberry-deep: #2C0D16;
+      --raspberry: #A8263D;
+      --brass: #C69C53;
+      --ink: #2D2220;
+      --ink-muted: #6B5853;
+      --obsidian: #1A1615;
+      --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background-color: var(--ivory);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100svh;
+      background-color: var(--ivory);
+      background-image: radial-gradient(rgba(198, 156, 83, 0.08) 1px, transparent 0);
+      background-size: 24px 24px;
+      padding-bottom: max(48px, env(safe-area-inset-bottom));
+    }
+
+    .ndebele-band {
+      display: block;
+      width: 100%;
+      height: 18px;
+      background: var(--obsidian);
+    }
+
+    .page-header {
+      background: linear-gradient(180deg, var(--mulberry) 0%, var(--mulberry-deep) 100%);
+      color: var(--ivory);
+      padding: 28px 20px 32px;
+      text-align: center;
+      border-bottom: 2px solid var(--brass);
+    }
+
+    .header-inner {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .kicker {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--brass);
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 7vw, 3rem);
+      font-weight: 600;
+      line-height: 1.08;
+      color: var(--ivory);
+    }
+
+    .event-meta {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: #F7CDB5;
+      letter-spacing: 0.02em;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 24px 16px 0;
+    }
+
+    .search-card {
+      background: #FFFDF9;
+      border: 1px solid var(--brass);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 14px 36px rgba(45, 34, 32, 0.08);
+    }
+
+    .search-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--mulberry);
+      margin-bottom: 10px;
+    }
+
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input {
+      width: 100%;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.4;
+      color: var(--ink);
+      background: var(--ivory);
+      border: 1.5px solid rgba(198, 156, 83, 0.65);
+      border-radius: 12px;
+      padding: 14px 44px 14px 16px;
+      min-height: 50px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .search-input::placeholder {
+      color: var(--ink-muted);
+    }
+
+    .search-input:focus {
+      border-color: var(--raspberry);
+      box-shadow: 0 0 0 3px rgba(168, 38, 61, 0.12);
+    }
+
+    .clear-btn {
+      position: absolute;
+      right: 8px;
+      width: 34px;
+      height: 34px;
+      border: none;
+      border-radius: 999px;
+      background: var(--champagne);
+      color: var(--mulberry);
+      font-size: 1.15rem;
+      line-height: 1;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      touch-action: manipulation;
+    }
+
+    .clear-btn.visible {
+      display: inline-flex;
+    }
+
+    .result-region {
+      margin-top: 16px;
+    }
+
+    .result-card {
+      background: var(--mulberry);
+      color: var(--ivory);
+      border: 1.5px solid var(--brass);
+      border-left: 6px solid var(--raspberry);
+      border-radius: 16px;
+      padding: 20px 18px;
+      box-shadow: 0 18px 40px rgba(44, 13, 22, 0.18);
+    }
+
+    .result-card + .result-card {
+      margin-top: 12px;
+    }
+
+    .result-eyebrow {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--brass);
+    }
+
+    .result-table {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 6vw, 2.5rem);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--ivory);
+      margin: 4px 0 12px;
+    }
+
+    .result-guests-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #F7CDB5;
+      margin-bottom: 8px;
+    }
+
+    .guest-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .guest-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      background: rgba(250, 244, 236, 0.12);
+      border: 1px solid rgba(198, 156, 83, 0.4);
+      color: var(--ivory);
+    }
+
+    .guest-pill.matched {
+      background: var(--raspberry);
+      border-color: #F7CDB5;
+      font-weight: 600;
+    }
+
+    .empty-state {
+      background: var(--champagne);
+      border: 1px solid rgba(198, 156, 83, 0.55);
+      border-radius: 14px;
+      padding: 16px 18px;
+      color: var(--ink);
+      font-size: 0.92rem;
+    }
+
+    .directory-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 30px 0 14px;
+    }
+
+    .directory-title {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      font-weight: 600;
+      color: var(--mulberry);
+    }
+
+    .directory-hint {
+      font-size: 0.76rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .tables-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .table-card {
+      text-align: left;
+      width: 100%;
+      font-family: inherit;
+      background: #FFFDF9;
+      border: 1px solid rgba(198, 156, 83, 0.65);
+      border-radius: 16px;
+      padding: 16px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .table-card:hover {
+      border-color: var(--raspberry);
+      transform: translateY(-1px);
+    }
+
+    .table-card.active {
+      background: var(--champagne);
+      border-color: var(--raspberry);
+      box-shadow: 0 0 0 2px rgba(168, 38, 61, 0.18);
+    }
+
+    .table-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(198, 156, 83, 0.35);
+    }
+
+    .table-card-name {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--mulberry);
+    }
+
+    .table-count {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--raspberry);
+      background: rgba(168, 38, 61, 0.08);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .table-guest-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+
+    .table-guest-list li.matched-text {
+      color: var(--raspberry);
+      font-weight: 700;
+    }
+
+    .page-footer {
+      text-align: center;
+      margin-top: 34px;
+      padding: 0 16px;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 8px;
+      color: var(--raspberry);
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(168, 38, 61, 0.35);
+    }
+
+    @media (max-width: 560px) {
+      .tables-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .page-header {
+        padding: 22px 16px 26px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <svg class="ndebele-band" viewBox="0 0 1200 22" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <pattern id="ndebeleStripH" width="80" height="22" patternUnits="userSpaceOnUse">
+        <rect width="80" height="22" fill="#1A1615" />
+        <polygon points="0,22 20,2 40,22" fill="#A8263D" />
+        <polygon points="8,22 20,9 32,22" fill="#E8742A" />
+        <polygon points="15,22 20,16 25,22" fill="#FAF4EC" />
+        <polygon points="40,22 60,2 80,22" fill="#5E7438" />
+        <polygon points="48,22 60,9 72,22" fill="#E6A825" />
+        <polygon points="55,22 60,16 65,22" fill="#FAF4EC" />
+        <polygon points="20,0 40,20 60,0" fill="#D6378A" />
+        <polygon points="28,0 40,12 52,0" fill="#FAF4EC" />
+      </pattern>
+    </defs>
+    <rect width="1200" height="22" fill="url(#ndebeleStripH)" />
+  </svg>
+
+  <header class="page-header">
+    <div class="header-inner">
+      <p class="kicker">Lobola Celebration · Seating Guide</p>
+      <h1>Thabo &amp; Moipone</h1>
+      <p class="event-meta">24 April 2027 · 12:30 for 13:00 · 112 Summerset Estate, Bluehills, Midrand</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="search-card" aria-label="Guest table lookup">
+      <label class="search-label" for="guest-search">Find your seat</label>
+      <div class="search-wrap">
+        <input
+          id="guest-search"
+          class="search-input"
+          type="search"
+          inputmode="search"
+          autocomplete="name"
+          placeholder="Enter your name to find your table"
+          aria-controls="search-results"
+        />
+        <button id="clear-search" class="clear-btn" type="button" aria-label="Clear search">&times;</button>
+      </div>
+      <div id="search-results" class="result-region" aria-live="polite"></div>
+    </section>
+
+    <section aria-labelledby="directory-heading">
+      <div class="directory-header">
+        <h2 id="directory-heading" class="directory-title">All Tables</h2>
+        <span class="directory-hint">Tap a table</span>
+      </div>
+      <div id="tables-grid" class="tables-grid"></div>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <p>#ThaboAndMoipone · 112 Summerset Estate, Bluehills, Midrand</p>
+    <a class="back-link" href="./">Return to Invitation</a>
+  </footer>
+
+  <script>
+    (function () {
+      var TABLES = [
+        {
+          table: 1,
+          name: 'Table 1',
+          guests: ['Nomsa Dlamini', 'Sipho Dlamini', 'Gogo Mahlangu', 'Kabelo Mokoena']
+        },
+        {
+          table: 2,
+          name: 'Table 2',
+          guests: ['Tshilidzi Makhadzi', 'Vhuhwavho Makhadzi', 'Rofhiwa Makhadzi', 'Ndivhuwo Netshivhuyu']
+        },
+        {
+          table: 3,
+          name: 'Table 3',
+          guests: ['Bongani Skosana', 'Zanele Skosana', 'Pfarelo Mudau', 'Tendani Mudau']
+        },
+        {
+          table: 4,
+          name: 'Table 4',
+          guests: ['Lerato Mahlangu', 'Busisiwe Mabena', 'Thandiwe Masango', 'Sibusiso Masango']
+        },
+        {
+          table: 5,
+          name: 'Table 5',
+          guests: ['Mulalo Ramaphosa', 'Zwivhuya Nemavhola', 'Khathutshelo Phadziri']
+        },
+        {
+          table: 6,
+          name: 'Table 6',
+          guests: ['Ayanda Khumalo', 'Tshepo Molefe', 'Karabo Molefe', 'Naledi Nkosi']
+        }
+      ];
+
+      var input = document.getElementById('guest-search');
+      var clearBtn = document.getElementById('clear-search');
+      var resultsEl = document.getElementById('search-results');
+      var gridEl = document.getElementById('tables-grid');
+
+      var selectedTable = null;
+
+      function normalize(str) {
+        return (str || '').trim().toLowerCase();
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderResultCard(tableObj, matchedGuests, eyebrowText) {
+        var pills = tableObj.guests
+          .map(function (guest) {
+            var isMatch = matchedGuests.indexOf(guest) !== -1;
+            return (
+              '<span class="guest-pill' +
+              (isMatch ? ' matched' : '') +
+              '">' +
+              escapeHtml(guest) +
+              '</span>'
+            );
+          })
+          .join('');
+
+        return (
+          '<article class="result-card">' +
+          '<p class="result-eyebrow">' +
+          escapeHtml(eyebrowText) +
+          '</p>' +
+          '<h3 class="result-table">' +
+          escapeHtml(tableObj.name) +
+          '</h3>' +
+          '<p class="result-guests-label">Guests at this table</p>' +
+          '<div class="guest-pills">' +
+          pills +
+          '</div>' +
+          '</article>'
+        );
+      }
+
+      function render() {
+        var query = normalize(input.value);
+        clearBtn.classList.toggle('visible', query.length > 0);
+
+        if (query.length > 0) {
+          var matches = [];
+          TABLES.forEach(function (t) {
+            var matchedGuests = t.guests.filter(function (g) {
+              return normalize(g).indexOf(query) !== -1;
+            });
+            if (matchedGuests.length > 0) {
+              matches.push({ table: t, matchedGuests: matchedGuests });
+            }
+          });
+
+          if (matches.length === 0) {
+            resultsEl.innerHTML =
+              '<div class="empty-state">No guest found matching <strong>"' +
+              escapeHtml(input.value.trim()) +
+              '"</strong>. Please check the table directory below or ask a host at the entrance.</div>';
+          } else {
+            resultsEl.innerHTML = matches
+              .map(function (m) {
+                var label =
+                  m.matchedGuests.length === 1
+                    ? 'Welcome, ' + m.matchedGuests[0]
+                    : m.matchedGuests.length + ' matching guests';
+                return renderResultCard(m.table, m.matchedGuests, label);
+              })
+              .join('');
+          }
+        } else if (selectedTable !== null) {
+          var found = TABLES.filter(function (t) {
+            return t.table === selectedTable;
+          })[0];
+          resultsEl.innerHTML = found
+            ? renderResultCard(found, [], 'Selected Table')
+            : '';
+        } else {
+          resultsEl.innerHTML = '';
+        }
+
+        gridEl.innerHTML = TABLES.map(function (t) {
+          var isHighlighted =
+            (query.length > 0 &&
+              t.guests.some(function (g) {
+                return normalize(g).indexOf(query) !== -1;
+              })) ||
+            (query.length === 0 && selectedTable === t.table);
+
+          var guestItems = t.guests
+            .map(function (g) {
+              var isMatch = query.length > 0 && normalize(g).indexOf(query) !== -1;
+              return (
+                '<li class="' +
+                (isMatch ? 'matched-text' : '') +
+                '">' +
+                escapeHtml(g) +
+                '</li>'
+              );
+            })
+            .join('');
+
+          return (
+            '<button type="button" class="table-card' +
+            (isHighlighted ? ' active' : '') +
+            '" data-table="' +
+            t.table +
+            '">' +
+            '<div class="table-card-head">' +
+            '<span class="table-card-name">' +
+            escapeHtml(t.name) +
+            '</span>' +
+            '<span class="table-count">' +
+            t.guests.length +
+            ' guests</span>' +
+            '</div>' +
+            '<ul class="table-guest-list">' +
+            guestItems +
+            '</ul>' +
+            '</button>'
+          );
+        }).join('');
+      }
+
+      input.addEventListener('input', function () {
+        selectedTable = null;
+        render();
+      });
+
+      clearBtn.addEventListener('click', function () {
+        input.value = '';
+        selectedTable = null;
+        render();
+        input.focus();
+      });
+
+      gridEl.addEventListener('click', function (e) {
+        var card = e.target.closest('.table-card');
+        if (!card) return;
+        var num = Number(card.getAttribute('data-table'));
+        input.value = '';
+        selectedTable = selectedTable === num ? null : num;
+        render();
+        if (selectedTable !== null) {
+          resultsEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      });
+
+      var params = new URLSearchParams(window.location.search);
+      var guestParam = params.get('guest');
+      if (guestParam) {
+        input.value = guestParam;
+      }
+
+      render();
+    })();
+  </script>
+</body>
+</html>

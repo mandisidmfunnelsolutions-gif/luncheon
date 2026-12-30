@@ -4,12 +4,6 @@ export interface Household {
   members: string[];
 }
 
-export interface SeatingTable {
-  table: number;
-  name: string;
-  guests: string[];
-}
-
 export interface DressSwatch {
   name: string;
   hex: string;
@@ -25,32 +19,13 @@ export interface RegistryOption {
 }
 
 export const THEME_CONFIG = {
-  themeId: 'bright-modern-traditional',
   couple: {
-    groom: 'Thabo',
-    bride: 'Moipone',
-    hashtag: '#ThaboAndMoipone',
     eventTitle: 'Lobola Celebration',
     dateDisplay: '24 April 2027',
     timeDisplay: '12:30 for 13:00',
     locationDisplay: '112 Summerset Estate, Bluehills, Midrand',
     themeDisplay: 'Bright Modern Traditional',
-  },
-  palette: {
-    ivory: '#FAF4EC',
-    champagne: '#EFE3D4',
-    oxblood: '#4A1827',
-    raspberry: '#A8263D',
-    fuchsia: '#D6378A',
-    coral: '#EE6B6E',
-    tangerine: '#E8742A',
-    peach: '#F4A47E',
-    apricot: '#F7CDB5',
-    brass: '#C69C53',
-    indigo: '#3F556B',
-    heritageGreen: '#5E7438',
-    marigold: '#E6A825',
-    obsidian: '#1A1615',
+    hashtag: '#ThaboAndMoipone',
   },
 } as const;
 
@@ -134,38 +109,5 @@ export const REGISTRY_OPTIONS: RegistryOption[] = [
     detail: 'A card box will be available at 112 Summerset Estate on the day.',
     actionLabel: 'View Venue Details',
     href: '#details',
-  },
-];
-
-export const SEATING_TABLES: SeatingTable[] = [
-  {
-    table: 1,
-    name: 'Table 1',
-    guests: ['Nomsa Dlamini', 'Sipho Dlamini', 'Gogo Mahlangu', 'Kabelo Mokoena'],
-  },
-  {
-    table: 2,
-    name: 'Table 2',
-    guests: ['Tshilidzi Makhadzi', 'Vhuhwavho Makhadzi', 'Rofhiwa Makhadzi', 'Ndivhuwo Netshivhuyu'],
-  },
-  {
-    table: 3,
-    name: 'Table 3',
-    guests: ['Bongani Skosana', 'Zanele Skosana', 'Pfarelo Mudau', 'Tendani Mudau'],
-  },
-  {
-    table: 4,
-    name: 'Table 4',
-    guests: ['Lerato Mahlangu', 'Busisiwe Mabena', 'Thandiwe Masango', 'Sibusiso Masango'],
-  },
-  {
-    table: 5,
-    name: 'Table 5',
-    guests: ['Mulalo Ramaphosa', 'Zwivhuya Nemavhola', 'Khathutshelo Phadziri'],
-  },
-  {
-    table: 6,
-    name: 'Table 6',
-    guests: ['Ayanda Khumalo', 'Tshepo Molefe', 'Karabo Molefe', 'Naledi Nkosi'],
   },
 ];
